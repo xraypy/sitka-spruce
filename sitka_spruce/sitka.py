@@ -132,7 +132,7 @@ class IPyConnector:
 class SitkaFrame(wx.Frame):
     """Main Window for Sitka HDF5/Zarr viewer"""
     def __init__(self, parent=None, with_inspect=False,
-                 title='Sitka Hierarchical Data Viewer for HDF5 and Zarr',
+                 title='Sitka: Hierarchical Data Viewer for HDF5 and Zarr',
                  size=(1000, 675),  style=wx.DEFAULT_FRAME_STYLE):
         """Create Frame instance."""
         self.logger = get_logger()
@@ -152,7 +152,7 @@ class SitkaFrame(wx.Frame):
         wx.Frame.__init__(self, parent, title=title, size=size,
                           style=style)
 
-        self.SetTitle('Sitka')
+        self.SetTitle(title)
         self.CreateStatusBar()
         self.create_display(size=size)
         self.BuildMenus()
