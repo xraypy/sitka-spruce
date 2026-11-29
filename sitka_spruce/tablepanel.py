@@ -161,7 +161,6 @@ class DataGridFrame(wx.Frame):
         write(f" wrote {path}")
 
 
-
 class TablePanel(wx.Panel):
     """Config Panel for Grid Display of HDF5/Zarr datasets"""
     def __init__(self, parent, logger=None, size=(700, 600)):
@@ -391,6 +390,6 @@ class TablePanel(wx.Panel):
         if _ry == _nx and _rx == _ny or (ydim > xdim):
             self._griddat = self._griddat.transpose()
 
-        gframe.set_data2d(self._griddat, title=f'{self.filename}{alabel}')
+        gframe.set_data2d(self._griddat, title=f'{self.filename}[{self.itemname}]{alabel}')
         gframe.Show()
         gframe.Raise()

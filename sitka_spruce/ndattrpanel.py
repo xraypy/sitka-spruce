@@ -97,7 +97,8 @@ class NDAttrsPanel(wx.Panel):
 
         gridframe = self.show_gridframe(window=iwin)
         gridframe.file_info = (self.filename, self.itemname)
-        gridframe.set_datadict(out, title=f'NDAttributes for {self.filename}')
+        gridframe.set_datadict(out)
+        gridframe.title.SetLabel(f'NDAttributes for {self.filename}')
 
 
     def set_object(self, object, itemtype='?', itemname='', filename='', **kws):
@@ -118,8 +119,8 @@ class NDAttrsPanel(wx.Panel):
                 shown = False
         if not shown:
             self.gridframes[window] = DataGridFrame(self, **opts)
-            self.gridframes[window].SetTitle(f"{self.filename}:{self.itemname}")
-            self.gridframes[window].Raise()
+        self.gridframes[window].SetTitle(f"{self.filename}:{self.itemname}")
+        self.gridframes[window].Raise()
         return self.gridframes[window]
 
 
