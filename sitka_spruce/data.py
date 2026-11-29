@@ -4,7 +4,11 @@ import sys
 import asteval
 import hdf5plugin
 import h5py
+import sqlite3
+import stat
+
 import zarr
+from zarr_sqlite import SQLiteStore
 
 import numpy as np
 from pathlib import Path
@@ -16,7 +20,7 @@ from .logger import get_logger
 # epics epoch is Jan 1, 1990: offset to Unix Timestamp
 EPICS2UNIX_EPOCH = 631152000.0
 
-FILE_OPENERS = {'hdf5': h5py.File, 'h5': h5py.File, 'zarr': zarr.open}
+FILE_OPENERS = {'hdf5': h5py.File, 'h5': h5py.File, 'zarr_filestore': zarr.open}
 
 COMMONTYPES = (int, float, complex, str, bytes, bool, list, tuple, np.ndarray)
 
@@ -26,6 +30,62 @@ EPICS_NDATTR = 'entry/instrument/NDAttributes'
 
 # reverse map of hdf5plugin filters
 HDF_FILTERS_MAP = {v: k for k, v in hdf5plugin.FILTERS.items()}
+
+def is_zarr_sqlite(db: str|Path|sqlite3.Connection) -> bool:
+    """test if database file or open connection is a valid zarr_sqlite.SQLStore
+
+    a valid file has tables 'zarr' and 'zarr_sqlitestore_metadaata',
+    and the 'zarr_sqlitestore_metadata' table has keys
+    'sqlitestore_version' and 'created_by'
+    """
+
+    zarr_tables = ("zarr", "zarr_sqlitestore_metadata")
+    metadata_keys = ("sqlitestore_version", "created_by")
+
+    if isinstance(db, sqlite3.Connection):
+        dbconn = db
+    else:
+        try:
+            dbconn  = sqlite3.connect(db)
+        except sqlite3.DatabaseError:
+            return False
+
+    if not isinstance(dbconn, sqlite3.Connection):
+        return False
+    cursor = dbconn.cursor()
+    try:
+        cursor.execute("select name from sqlite_master where type='table';")
+    except sqlite3.DatabaseError:
+        dbconn.close()
+        return False
+
+    tables = [row[0] for row in cursor.fetchall()]
+    valid = all([tab in tables for tab in zarr_tables])
+    if valid:
+        cursor.execute("select k from zarr_sqlitestore_metadata;")
+        mkeys = [row[0] for row in cursor.fetchall()]
+        valid = all([mkey in mkeys for mkey in metadata_keys])
+    dbconn.close()
+    return valid
+
+def zarr_sqlite_open(path, mode=None):
+    if isinstance(path, str):
+        path = Path(path)
+    # print("zarr_sqlite_open ", path, path.resolve().as_posix())
+    if not is_zarr_sqlite(path.resolve().as_posix()):
+        raise ValueError(f"'{path}' is not Zarr SQLiteStore")
+    else:
+        conn = sqlite3.connect(path)
+        cur = conn.cursor()
+        cur.execute('update zarr_sqlitestore_metadata set v="" where k="incompatible_flags";')
+        cur.execute('update zarr_sqlitestore_metadata set v="" where k="compatible_flags";')
+        conn.close()
+        if mode is None:
+            write_access = path.p.stat().st_mode & (stat.S_IWUSR)
+            mode = 'a' if write_access else 'r'
+
+        store = SQLiteStore(path)
+        return zarr.open(store=store, mode=mode)
 
 
 def get_opener(path):
@@ -41,10 +101,14 @@ def get_opener(path):
         opener = FILE_OPENERS[suffix]
     elif h5py.is_hdf5(path):
         opener = FILE_OPENERS['h5']
+    elif is_zarr_sqlite(path):
+        opener = zarr_sqlite_open #  (path.exists() and path.is_dir() and   # home-built 'is_zarr'
+
     elif (path.exists() and path.is_dir() and   # home-built 'is_zarr'
           (path/'zarr.json').exists() and
           (path/'zarr.json').is_file()):
-        opener = FILE_OPENERS['zarr']
+        opener = FILE_OPENERS['zarr_filestore']
+
     return opener
 
 def get_sitka_files(folder=None, logger=None):
@@ -175,18 +239,21 @@ def get_hdf5_compression_info(obj):
                 out['compression_opts'] = obj.compression_opts
     return out
 
-def get_attributes(obj, itemname):
+def get_attributes(obj, itemname, itemtype):
     """get attributes for hdf5 Groups/Datasets"""
     out = {}
-    if isinstance(obj, (h5py.Group, h5py.Dataset)):
-        nodes = [itemname]
-        if '/' in itemname:
-            nodes = itemname.split('/')
-        node = nodes.pop()
-        parent = '/'.join(nodes)
-        if len(nodes) > 1:
-            out['parent'] = parent
+    nodes = [itemname]
+    if '/' in itemname:
+        nodes = itemname.split('/')
+    node = nodes.pop()
+    parent = '/'.join(nodes)
+    if len(nodes) > 0:
+        out['parent'] = parent
+    if len(node) > 0:
         out['node'] = node
+    out['datatype'] = itemtype
+
+    if isinstance(obj, (h5py.Group, h5py.Dataset)):
         if isinstance(obj, h5py.Group):
             out['# members'] = len(obj.keys())
         elif isinstance(obj, h5py.Dataset):
@@ -201,9 +268,29 @@ def get_attributes(obj, itemname):
             out['_attributes_'] = 'object attibutes'
             for key, val in obj.attrs.items():
                 out[key] = val
+    elif isinstance(obj, (zarr.Group, zarr.Array)):
+        if isinstance(obj, zarr.Group):
+            out['storage'] = obj.store.__class__.__name__
+            out['# members'] = str(obj.nmembers())
+        else:
+            if obj.shape == (1, ):
+                out['value'] = dtype2str(obj.dtype)(obj[0])
+            out['dtype'] = str(obj.dtype)
+            out['shape'] = str(obj.shape)
+            out['chunks'] = str(obj.chunks)
+            out['nbytes'] = str(obj.nbytes)
+            for comp in obj.compressors:
+                out['compressor'] = comp.__class__.__name__
+                for cattr in ('cname', 'clevel', 'shuffle', 'blocksize', 'level'):
+                    aval =  getattr(comp, cattr, None)
+                    if aval is not None:
+                        out[cattr] = str(aval)
 
-    for key, val in out.items():
-        out[key] = dtype2str(type(val))(val)
+        if len(obj.attrs) > 0:
+            out['_attributes_'] = 'object attibutes'
+            for key, val in obj.attrs.items():
+                out[key] = val
+
     return out
 
 
