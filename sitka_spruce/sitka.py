@@ -173,7 +173,7 @@ class SitkaFrame(wx.Frame):
     def create_display(self, size=(1050, 650)):
         splitter = wx.SplitterWindow(self, size=size, style=wx.SP_LIVE_UPDATE)
 
-        leftpanel = wx.Panel(splitter)
+        leftpanel = wx.SplitterWindow(splitter, size=(275, 300), style=wx.SP_LIVE_UPDATE)
         rightpanel = wx.Panel(splitter)
 
         self.tree = HDataTree(leftpanel, on_select=self.onSelectObject,
@@ -187,14 +187,10 @@ class SitkaFrame(wx.Frame):
             this.Sortable = False
             this.Alignment = this.Renderer.Alignment = wx.ALIGN_LEFT
 
-        self.tree.SetMinSize((275, 300))
-        self.info.SetMinSize((275, 250))
+        self.tree.SetMinSize((250, 200))
+        self.info.SetMinSize((100, 200))
 
-        sizer = wx.BoxSizer(wx.VERTICAL)
-        sizer.Add(self.tree, 1, wx.ALL|wx.GROW)
-        sizer.Add(self.info, 0, wx.ALL|wx.GROW)
-        pack(leftpanel, sizer)
-
+        leftpanel.SplitHorizontally(self.tree, self.info, -200)
 
         tpanel = self.tpanel = GridPanel(rightpanel, ncols=4, nrows=10, pad=2, itemstyle=LEFT)
 
@@ -211,9 +207,7 @@ class SitkaFrame(wx.Frame):
         self.importbtn = Button(tpanel, 'Import Named Arrays', size=(200, -1),
                                      action=self.onImportNamedArrays)
 
-        self.nb = flatnotebook(tpanel, {},
-                               on_change=self.onNBChanged,
-                               size=(700, 625))
+        self.nb = flatnotebook(tpanel, {}, on_change=self.onNBChanged,  size=(700, 625))
 
         panels = {'Image Display': ArrayImagePanel,
                   'XY Plot Display': ArrayPlot1DPanel,
@@ -395,8 +389,7 @@ class SitkaFrame(wx.Frame):
         else:
              name = Path(name).name
              self.info.AppendItem(('filename', name))
-             self.info.AppendItem(('datatype', itemtype))
-             attrs = get_attributes(object, itemname)
+             attrs = get_attributes(object, itemname, itemtype)
              for key, val in attrs.items():
                  self.info.AppendItem((key, val))
         self.info.Refresh()
