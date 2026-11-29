@@ -7,23 +7,25 @@ Installation
 Prerequisites
 ~~~~~~~~~~~~~~~
 
-The current version of Sitka Spruce is |release|, released in August 2026.
+The current version of Sitka Spruce is |release|, released in November, 2026.
 
-This is an early release, and development is still active.  This
-version is suitable for testing but may not be ready for production
-use.  Comments and suggestions are welcome.
+This version can be considered an early release, or beta-testing
+version.  we believe most of the intended features are working
+reasonably well.  Development is still active, and some features may
+change.  Comments and suggestions are welcome.
 
-Sitka Spruce requires Python 3.11 or higher and wxPython 4.2.4.  Other
+Sitka Spruce requires Python 3.11 or higher and wxPython 4.2.5.  Other
 required packages and minimum versions are listed in the
 `pyproject.toml` file in the source code repository.  All of the
 required dependencies are available from `pip` or on `conda` channels.
 
-Note that `wxPython`_ is required.  This package is
-available on `PyPI`_ for MacOS and Windows. For Linux, the libraries
-that `wxPython`_ needs are not always pre-installed, and cannot easily be
+Note that `wxPython`_ is required.  This package is available on
+`PyPI`_ for MacOS and Windows. For Linux, the libraries that
+`wxPython`_ needs are not always pre-installed, and cannot easily be
 bundled in the `PyPI`_ package.  This is a good reason for using an
 Anaconda Python environment, which provides `wxPython` and the
 libraries it needs through the `conda-forge` repository.
+
 
 
 Installation with pip
@@ -43,7 +45,7 @@ installation, use
 
    conda create -y --name sitka "python>=3.13"
    conda activate sitka
-   conda install -y -c conda-forge numpy scipy matplotlib "h5py>=3.13" "wxpython>=4.2.4"
+   conda install -y -c conda-forge numpy scipy matplotlib "h5py>=3.13" "wxpython>=4.2.5"
    pip install sitka-spruce
    sitka -m
 

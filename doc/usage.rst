@@ -60,6 +60,11 @@ Data Tree section of the Window.  Sitka always opens the files in
    The examples shown throughout this document can be retrieved by
    downloading and running the `get_sitka_examples.py`_ script.
 
+.. note::
+
+   Zarr can support multiple storage formats.  At this writing,
+
+
 
 Overview of the main Sitka Window
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -206,9 +211,9 @@ Using Sitka from a Python shell or Jupyter Notebook
 
 
 An important feature of Sitka is the ability to run it from within a Python REPL
-shell or Jupyter notebook that is connected to your computer (that is, supports 
-drawing to your local screen).  This will give the ability to have an interactive 
-graphical exploration of the data in your Python session or Jupyter notebook.  
+shell or Jupyter notebook that is connected to your computer (that is, supports
+drawing to your local screen).  This will give the ability to have an interactive
+graphical exploration of the data in your Python session or Jupyter notebook.
 To do this, use:
 
 .. code:: Python
@@ -223,22 +228,22 @@ You can also optionally specify a directory from which to read datasets with
     sview = sitka_viewer(folder='/home/User/data')
 
 
-This will launch the Sitka GUI application as shown above in a new Window, 
+This will launch the Sitka GUI application as shown above in a new Window,
 outside of the Python shell or browser running the Jupyter notebook.
 
-The Sitka Viewer will work in a background thread, allowing the shell or 
-notebook to remain active while the viewer also runs and updates. This allows 
-you to use the shell or notebook to access the data in the Sitka Viewer, either 
-adding datasets to the GUI or pulling arrays from the GUI into the 
+The Sitka Viewer will work in a background thread, allowing the shell or
+notebook to remain active while the viewer also runs and updates. This allows
+you to use the shell or notebook to access the data in the Sitka Viewer, either
+adding datasets to the GUI or pulling arrays from the GUI into the
 shell.  For example, if you have a dataset called "mydata.h5" with a dataset
 "/entry/data/data", you can load and visualize data as with the
-standalone application. 
+standalone application.
 .. literalinclude:: ../examples/jupyter_sitka.py
 
 
 With this approach, you can quickly load and explore your datasets and
-extract and use the arrays you want for downstream processing.   That is, 
-Sitka can act as a general-purpose viewer of 1-D and 2-D arrays.  With the 
+extract and use the arrays you want for downstream processing.   That is,
+Sitka can act as a general-purpose viewer of 1-D and 2-D arrays.  With the
 ability to save named arrays to an external HDF5 file, Sitka also gives you
 a convenient way to save and later extract data.
 
@@ -246,7 +251,7 @@ a convenient way to save and later extract data.
 A note on speed of Array Selection
 --------------------------------------------
 
-HDF5 and Zarr hold data in chunks of binary data on disk, with
+Both HDF5 and Zarr hold data in chunks of binary data on disk, with
 optional compression.  These settings are displayed in the Info
 section.
 
@@ -255,6 +260,9 @@ certain cases, it may even appear to be "slow".  The extraction speed
 can depend greatly on the chunking and compression used, and the data
 size.  We will assert that the speed of extracting data from HDF5
 files is fully within the HDF5 library, and not because "Python is
-slow" or "matplotlib is slow" or "wxPython is slow".  If you have
+slow" or "matplotlib is slow" or "wxPython is slow".  We have a bit
+less experience with Zarr, but it also appears that it is extracting
+the compressed, chuncked data from disk is typically slower than
+feeding it through the analysis and visualization tools.  If you have
 suggestions for speeding up data extraction or display, we'll be happy
 to hear them.

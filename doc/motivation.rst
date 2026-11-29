@@ -59,8 +59,9 @@ Sitka Spruce from the existing tools include, in no particular order:
     displayed in separate windows. This allows multiple datasets to be
     viewed at the same time and arranged as the user decides.
   * Supporting data in both HDF5 (with `h5py`_) and `zarr`_ stores.
-    The initial release supports Zarr Local File Storage, but other
-    stores could be added easily as they become supported by Zarr.
+    The current release supports Zarr using Local File (i.e., Directory)
+    Storage, and also SQLite storage, and other Zarr storage backends
+    could be added if needed.
   * Having special support for displaying the metadata written to HDF5
     files for Epics areaDetector files.  At US synchrotron facilities,
     many such HDF5 files are generated. By improving the ability to
