@@ -37,19 +37,16 @@ multiple images at a time.  Each of these will look like:
 .. image:: images/sitka_imshow.png
    :width: 98 %
 
-.. image:: images/sitka_imshow2.png
-   :width: 98 %
-
 These image displays are fully interactive, and allow zooming,
 rotating, flipping, and smoothing.  Axes, grid lines, and scale bars
-can be configured and shown after the image is displayed.  Histograms of 
-values can be shown, as can slices through the image.  The image can be 
-quantized into a contour plot, and the contour levels can be adjusted.  
-The image can be saved to a PNG file or copied to the system clipboard 
-(with Ctrl-C), and the data array exported to a text file.  A wide 
-selection of color tables can be used.  The upper and lower levels can be 
-adjusted by hand or by selecting or stepping through a range of 
-"percent contrasts" which give good and easily reproducible results for 
+can be configured and shown after the image is displayed.  Histograms of
+values can be shown, as can slices through the image.  The image can be
+quantized into a contour plot, and the contour levels can be adjusted.
+The image can be saved to a PNG file or copied to the system clipboard
+(with Ctrl-C), and the data array exported to a text file.  A wide
+selection of color tables can be used.  The upper and lower levels can be
+adjusted by hand or by selecting or stepping through a range of
+"percent contrasts" which give good and easily reproducible results for
 datasets with extreme outliers or high dynamic range.  For more details
 on using this image display, see `WXMPLOT Interactive Image Display`_
 

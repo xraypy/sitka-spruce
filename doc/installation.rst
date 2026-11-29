@@ -9,10 +9,11 @@ Prerequisites
 
 The current version of Sitka Spruce is |release|, released in November, 2026.
 
-This version can be considered an early release, or beta-testing
-version.  we believe most of the intended features are working
-reasonably well.  Development is still active, and some features may
-change.  Comments and suggestions are welcome.
+This is an early release or beta-testing version.  The intended
+features are working reasonably well and are ready for general use.
+That said, real world testing is somewhat limited and development is
+still active.  Some features may change.  Feedback, comments, and
+suggestions are welcome.
 
 Sitka Spruce requires Python 3.11 or higher and wxPython 4.2.5.  Other
 required packages and minimum versions are listed in the
@@ -25,7 +26,6 @@ Note that `wxPython`_ is required.  This package is available on
 bundled in the `PyPI`_ package.  This is a good reason for using an
 Anaconda Python environment, which provides `wxPython` and the
 libraries it needs through the `conda-forge` repository.
-
 
 
 Installation with pip

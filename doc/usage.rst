@@ -5,17 +5,13 @@ Using Sitka
 
 
 In this section, we'll give information for starting the Sitka GUI,
-loading, and using datafiles.
+loading, and using datafiles.  The Sitka GUI can be used as a
+stand-alone GUI application or from within a Python REPL or Jupyter
+Notebook.
 
 
-Running the Sitka GUI
------------------------------
-
-Sitka can be used as a stand-alone GUI application or from a Python
-REPL or Jupyter Notebook.
-
-Using the command-line `sitka` program
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Starting the `sitka` GUI from a command-line
+--------------------------------------------
 
 To run sitka from a command-line terminal, use
 
@@ -34,9 +30,15 @@ datasets, as with
 Creating and Using a Desktop shortcut
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-If you have created the desktop shortcut (see
-:ref:`desktop_shortcut`), then clicking on that should launch the main
-Sitka application.
+To create a Desktop shortcut for Sitka, use
+
+.. code:: bash
+
+   sitka -m
+
+From a command-line terminal.  Once created, you can double-click on
+that desktop shortcut (see :ref:`desktop_shortcut`), then clicking on
+that should launch the main Sitka application.
 
 
 Basic Usage of the Sitka GUI
@@ -57,12 +59,15 @@ Data Tree section of the Window.  Sitka always opens the files in
 
 .. note::
 
-   The examples shown throughout this document can be retrieved by
-   downloading and running the `get_sitka_examples.py`_ script.
+   The examples shown here can be downloaded by running the
+   `get_sitka_examples.py`_ script.
 
 .. note::
 
-   Zarr can support multiple storage formats.  At this writing,
+   Zarr can support multiple storage formats.  At this writing, both
+   FileStorage (that is, using the the native filesystem folder
+   structure) and SQLiteStore (that is, using an SQLite3 datafile) are
+   supported.
 
 
 
@@ -72,9 +77,9 @@ Overview of the main Sitka Window
 .. image:: images/sitka_main_annotated.png
    :width: 98 %
 
-The main window is broken into several sections, as shown above.  This should be
-familiar to anyone who has used one of the other HDF5 viewers (see
-:ref:`motivation` for a partial list).
+The main window is broken into several sections, as shown above.  This
+should be familiar to anyone who has used one of the other HDF5
+viewers (see :ref:`motivation` for a partial list).
 
 
   * A **Data Tree** in the upper left lets you browse through the
@@ -184,14 +189,15 @@ This panel might look like this:
 .. image:: images/sitka_dimreduce.png
    :width: 98 %
 
-Here, dimensions 0 and 1 are "grayed out", so must have been selected as the Y
-or X arrays for an image or table display.  The remaining dimension has 2048
-points, and selections here tell Sitka how to turn this data into a single
-dimension, to reduce the 3-dimensional data to 2 dimensions for display. The
-example here will select a **single** value, pixel 1024 out of 2048.  The Method
-selection of **single** can be changed to **sum** or **mean**, and then a Min
-and Max value can be chosen to select a "slice" of the array dimension to sum
-(and perhaps divide by the number of points to give the mean value).
+Here, dimensions 1 and 2 are disabled or "grayed out", so must have
+been selected as the Y or X arrays for an image or table display.  The
+remaining dimension has 270 points, and selections here tella Sitka
+how to turn this data into a single dimension, to reduce the
+3-dimensional data to 2 dimensions for display. The example here will
+select a **sum** value, pixels 0 to 270 -- all the data.  The method
+can be one of **sum**, **mean**, or **single**, and the Min and Max
+value chosen to select a "slice" of the array dimension to sum (and
+perhaps divide by the number of points to give the mean value).
 
 If choosing a slice range for **sum** or **mean**, you can check the "Fix Width"
 box.  With this checked, changing either the Min or Max value (with the arrows
@@ -200,15 +206,12 @@ difference.  You can change the size of the step taken by the arrow with the
 "Min/Max Step Size" selection - this has a pre-loaded set of choices, but you
 can enter any integer step size you like.
 
-
 Finally, if you check the "Auto Update" box, then changing the Min or
-Max value will update the display to reflect the newly sliced data.
-
+Max value will update the displayed data to reflect the newly sliced data.
 
 
 Using Sitka from a Python shell or Jupyter Notebook
 -----------------------------------------------------------
-
 
 An important feature of Sitka is the ability to run it from within a Python REPL
 shell or Jupyter notebook that is connected to your computer (that is, supports

@@ -11,8 +11,7 @@ The XY Plot Display page will look like
 .. image:: images/sitka_xyplotpage.png
    :width: 98 %
 
-and allow you to make line plots of the multi-dimensional data.
-
+and allow you to make 2D line plots from the multi-dimensional data.
 In the top **Array Selection** section, you can select the dimension
 for Y Array data.
 
@@ -48,4 +47,4 @@ allow zooming and panning.  The plots can be configured and can be
 copied to the system clipboard with Ctrl-C.  A wide selection of color
 themes are available, and colors, line types, text, and sizes for most
 elements can be changed after displayed.  For more details on using this
-plot display, see `WXMPLOT Interactive Plot Display`_
+plot display, see `WXMPLOT Interactive Plot Display`_.
