@@ -129,7 +129,7 @@ class HDataTree(wx.TreeCtrl):
         if self.item:
             try:
                 obj = self.GetItemData(self.item)
-            except RunTimeError:
+            except RuntimeError:
                 return
             if wx.Platform == '__WXMSW__' and obj is None:
                 return
