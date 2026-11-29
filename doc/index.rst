@@ -16,7 +16,7 @@ application or from a Jupyter notebook or Python shell.
 
 :bdg-link-info:`GitHub <https://github.com/xraypy/sitka-spruce>`
 :bdg-link-info:`PyPI <https://pypi.org/project/sitka-spruce/>`
-
+Latest Release: |release|
 
 .. image:: images/sitka_main_combined.png
    :width: 90 %
