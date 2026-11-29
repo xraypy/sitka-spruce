@@ -234,9 +234,9 @@ def get_hdf5_compression_info(obj):
             out['compression_opts'] = ', '.join(opts)
 
         else:
-            out['compression'] = obj.compression
+            out['compression'] = str(obj.compression)
             if obj.compression_opts is not None:
-                out['compression_opts'] = obj.compression_opts
+                out['compression_opts'] = str(obj.compression_opts)
     return out
 
 def get_attributes(obj, itemname, itemtype):
@@ -255,19 +255,19 @@ def get_attributes(obj, itemname, itemtype):
 
     if isinstance(obj, (h5py.Group, h5py.Dataset)):
         if isinstance(obj, h5py.Group):
-            out['# members'] = len(obj.keys())
+            out['# members'] = str(len(obj.keys()))
         elif isinstance(obj, h5py.Dataset):
             if obj.shape == (1, ):
                 out['value'] = dtype2str(obj.dtype)(obj[0])
             out['dtype'] = str(obj.dtype)
-            out['shape'] = obj.shape
-            out['chunks'] = obj.chunks
+            out['shape'] = str(obj.shape)
+            out['chunks'] = str(obj.chunks)
             out.update(get_hdf5_compression_info(obj))
 
         if len(obj.attrs) > 0:
             out['_attributes_'] = 'object attibutes'
             for key, val in obj.attrs.items():
-                out[key] = val
+                out[key] = str(val)
     elif isinstance(obj, (zarr.Group, zarr.Array)):
         if isinstance(obj, zarr.Group):
             out['storage'] = obj.store.__class__.__name__
@@ -289,7 +289,7 @@ def get_attributes(obj, itemname, itemtype):
         if len(obj.attrs) > 0:
             out['_attributes_'] = 'object attibutes'
             for key, val in obj.attrs.items():
-                out[key] = val
+                out[key] = str(val)
 
     return out
 
