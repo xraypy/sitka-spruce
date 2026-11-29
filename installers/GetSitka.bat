@@ -19,7 +19,7 @@ echo ## basic conda installed, running updates
 set PATH=%prefix%;%prefix%\bin;%prefix%\condabin;%prefix%\Scripts;%PATH%
 
 echo ## Installing basic python scipy packages
-call %prefix%\Scripts\conda install -yc conda-forge python==3.13 numpy=>2.3.0 scipy=>1.15 matplotlib=>3.10 h5py=>3.13 wxpython=>4.2.4
+call %prefix%\Scripts\conda install -yc conda-forge python==3.14.8 numpy=>2.3.0 scipy=>1.15 matplotlib=>3.10 h5py=>3.13 wxpython=>4.3.0
 
 echo ## Installing sitka_spruce and dependencies from PyPI
 call %prefix%\Scripts\pip install sitka_spruce
