@@ -114,7 +114,7 @@ detail in a separate section:
   * :ref:`image_display`
   * :ref:`xyplot_display`
   * :ref:`table_display`
-  * :ref:`arrays_page`
+  * :ref:`namedarrays_page`
 
 
 In the following sections we discuss common features for many of these

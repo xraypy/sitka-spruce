@@ -11,6 +11,7 @@
 .. _hdf5plugin: https://hdf5plugin.readthedocs.io/
 
 .. _zarr:     https://zarr.dev/
+.. _zarr_sqlite:  https://github.com/auxym/zarr-sqlite-python
 
 .. _hdfview:  https://www.hdfgroup.org/download-hdfview/
 .. _myhdf5:   https://myhdf5.hdfgroup.org/

@@ -5,40 +5,40 @@
 Motivation
 ===============================
 
-There are many applications for viewing HDF5 files, including several
+There are many tools for viewing HDF5 files, including several
 separate viewers written in Python.  An incomplete list includes:
 
  * `hdfview`_ from the HDF Group, perhaps the default HDF5 viewer.
    This is a Java-based standalone application, and can be used to edit
    as well as view HDF5 files.  The graphics are very limited at best,
-   and often work poorly. There is effectively no interactivity.
+   and often work poorly, and offer little interactivity.
+ * `silx`_      a Python library with a viewing application, also
+   using Python/Qt, and good support.
+ * `nexpy`_     a Python library and viewing application,
+   specifically for `NeXus`_ data, an important subset of HDF5, also
+   using Python/Qt, with good support and many useful features.
+ * `myhdf5`_    a web-based browser for HDF5 files.
+ * `h5web`_     the base code for `myhdf5`_, that also includes an
+   interface from Jupyter Lab.
  * `argos`_     a Python application, using Python/Qt.
  * `hdf5view`_  a Python application, also using Python/Qt.
  * `hdf5-viewer`_  a Python application, also using Python/Qt.
  * `vibehdf5`_  a Python application, also using Python/Qt.
- * `silx`_      a Python library with a viewing application, also using Python/Qt.
- * `nexpy`_     a Python library and viewing application,
-   specifically for `NeXus`_ data, an important subset of HDF5, also
-   using Python/Qt.
- * `myhdf5`_    a web-based browser for HDF5 files.
- * `h5web`_     the base code for `myhdf5`_, that also includes an
-   interface from Jupyter Lab.
 
-Many of the Python tools are very good, and may have some features
+Several of the Python tools are very good, and may have some features
 that you may prefer over Sitka Spruce.
 
 The number of viewers shows that the need for such tools is real, and
-strongly suggests that the `hdfview`_ from the HDF Group is not good
-enough for serious data visulization and exploration.  The fact that 6
-independent projects implement "general HDF5 viewers" with Python/Qt
-is fascinating.  Some of these (silx, nexpy) clearly have other
-important goals.  Still, this shows that several people saw creating
-their own viewer as worthwhile, especially when other goals are
-included.  Some of these projects (nexpy, silx, h5web) are also
-associated with synchrotron data, which makes heavy use of HDF5 and
-`NeXuS`_.  Though we work in that same field, and many of these tools
-are very good, we hope we will be forgiven for thinking that there is
-room for one more viewer.
+strongly suggests that the officially supported `hdfview`_ from the
+HDF Group is unsuitable for serious data visulization and exploration.
+The fact that 6 independent projects implement "general HDF5 viewers"
+with Python/Qt is fascinating.  Several of thse feel like exploratory
+projects, but some (including silx, nexpy) clearly have other
+important goals and are well supported.  And several of these (nexpy,
+silx, h5web) are also associated with synchrotron data, which makes
+heavy use of HDF5 and `NeXuS`_.  Though we work in that same field,
+and many of these tools are very good, we hope we will be forgiven for
+thinking that there is room for one more viewer.
 
 The features and points of emphasis that we think differentiate
 Sitka Spruce from the existing tools include, in no particular order:
@@ -58,10 +58,12 @@ Sitka Spruce from the existing tools include, in no particular order:
     customizability to the end user. In Sitka, Images and Plots are
     displayed in separate windows. This allows multiple datasets to be
     viewed at the same time and arranged as the user decides.
-  * Supporting data in both HDF5 (with `h5py`_) and `zarr`_ stores.
-    The current release supports Zarr using Local File (i.e., Directory)
-    Storage, and also SQLite storage, and other Zarr storage backends
-    could be added if needed.
+  * Supporting data in plain HDF5 (with `h5py`_) and `zarr`_ stores.
+    Sitka does not currently have special support for NeXus files, and
+    treats them as plain HDF5 files -- this is open for discussion and
+    may change.  The current release supports Zarr using Local File
+    (i.e., Directory) Storage, and also SQLite storage, and other Zarr
+    storage backends could be added if needed.
   * Having special support for displaying the metadata written to HDF5
     files for Epics areaDetector files.  At US synchrotron facilities,
     many such HDF5 files are generated. By improving the ability to

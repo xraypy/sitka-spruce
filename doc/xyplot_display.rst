@@ -3,6 +3,7 @@
 .. _xyplot_display:
 
 
+
 XY Plots
 ====================================
 
@@ -25,12 +26,14 @@ selections for the Y Array will automatically change how the contents
 of the **Dimension Reduction** is presented.  See
 :ref:`dimreduce_panel` for information about how you can use this.
 
-If you have named 1-D arrays of the same length as the Y array data,
-these will be included in the drop-down lists for the "Normalization
-Array" and the "X Array".  The Normalization Array (defaulting to the
-constant "1") can be used to multiply, divide, add, or subtract from
-the selected Y array.  The choice for the X Array will be used for the
-X-axis of the plot, defaulting to the array index.
+If you have named 1-D arrays (see :ref:`namedarrays_page` for details)
+of the same length as the displayed Y arrays, these will be included
+in the drop-down lists for the "Normalization Array" and the "X
+Array". The Normalization Array (defaulting to the constant "1") can
+be used to multiply, divide, add, or subtract from the selected Y
+array.  The choice for the X Array will be used for the X-axis of the
+plot, defaulting to the array index.  You can name such arrays with
+the "Save Array" button.
 
 .. image:: images/sitka_plot.png
    :width: 98 %

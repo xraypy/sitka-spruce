@@ -8,11 +8,12 @@ Sitka Spruce: hierarchical data browser
 ========================================================
 
 Sitka Spruce is a general-purpose data browser for hierarchical
-datasets stored in HDF5 files or Zarr folders.  It allows interactive
-plotting of scientific data using `h5py`_, `hdf5plugin`_, `matplotlib`_,
-`wxPython`_, and `wxmplot`_.  It can be used as a stand-alone GUI
-application or from a Jupyter notebook or Python shell.
-
+datasets stored in HDF5 files or Zarr stores.  It uses `h5py`_,
+`hdf5plugin`_, `zarr`_, and `zarr_sqlite`_ to access data.
+Interactive visualization of scientific data is done with
+`matplotlib`_, `wxpython`_, and `wxmplot`_. Sitka Spruce can be used
+as a stand-alone GUI application or from a Jupyter notebook or plain
+Python shell.
 
 :bdg-link-info:`GitHub <https://github.com/xraypy/sitka-spruce>`
 :bdg-link-info:`PyPI <https://pypi.org/project/sitka-spruce/>`
