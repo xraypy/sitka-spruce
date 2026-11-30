@@ -7,7 +7,7 @@ write_to = "sitka_spruce/version.py"
 version_scheme = "post-release"
 
 [tool.setuptools.packages.find]
-include = ["sitka_spruce"]
+include = ["sitka_spruce", "sitka_spruce.icons"]
 
 [tool.coverage.run]
 omit = ["tests/*"]
