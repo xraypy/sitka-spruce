@@ -1,5 +1,9 @@
 # sitka-spruce
 
+
+[![Version](https://img.shields.io/pypi/v/sitka_spruce.svg)](https://pypi.org/project/sitka_spruce)
+[![Downloads](https://img.shields.io/pypi/dm/sitka_spruce.svg)](https://pypistats.org/packages/sitka_spruce)
+
 Sitka Spruce is a general-purpose data browser for hierarchical
 datasets stored in HDF5 files or Zarr stores.
 
