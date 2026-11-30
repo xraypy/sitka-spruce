@@ -6,12 +6,12 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="index.html" />
 <meta property="og:site_name" content="Sitka Spruce" />
-<meta property="og:description" content="Sitka Spruce is a general-purpose data browser for hierarchical datasets stored in HDF5 files or Zarr folders. It allows interactive plotting of scientific data using h5py, hdf5plugin, matplotlib, ..." />
+<meta property="og:description" content="Sitka Spruce is a general-purpose data browser for hierarchical datasets stored in HDF5 files or Zarr stores. It uses h5py, hdf5plugin, zarr, and zarr_sqlite to access data. Interactive visualizati..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_index_e4326514.png" />
-<meta property="og:image:alt" content="Sitka Spruce is a general-purpose data browser for hierarchical datasets stored in HDF5 files or Zarr folders. It allows interactive plotting of scientific data using h5py, hdf5plugin, matplotlib, ..." />
-<meta name="description" content="Sitka Spruce is a general-purpose data browser for hierarchical datasets stored in HDF5 files or Zarr folders. It allows interactive plotting of scientific data using h5py, hdf5plugin, matplotlib, ..." />
+<meta property="og:image" content="_images/social_previews/summary_index_e4d7c6d9.png" />
+<meta property="og:image:alt" content="Sitka Spruce is a general-purpose data browser for hierarchical datasets stored in HDF5 files or Zarr stores. It uses h5py, hdf5plugin, zarr, and zarr_sqlite to access data. Interactive visualizati..." />
+<meta name="description" content="Sitka Spruce is a general-purpose data browser for hierarchical datasets stored in HDF5 files or Zarr stores. It uses h5py, hdf5plugin, zarr, and zarr_sqlite to access data. Interactive visualizati..." />
 <meta name="twitter:card" content="summary_large_image" />
 <title>Sitka Spruce: Hierarchical Data Browser</title><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Installation" href="installation.html"><script data-cfasync="false">(function(){
     const m = localStorage.getItem("breeze-mode") || "auto";
@@ -115,12 +115,15 @@
   <div class="bz-content"><main id="bz-main-content"><article class="bz-article-main" role="main"><section id="sitka-spruce-hierarchical-data-browser">
 <h1>Sitka Spruce: hierarchical data browser<a class="headerlink" href="#sitka-spruce-hierarchical-data-browser" title="Link to this heading">#</a></h1>
 <p>Sitka Spruce is a general-purpose data browser for hierarchical
-datasets stored in HDF5 files or Zarr folders.  It allows interactive
-plotting of scientific data using <a class="reference external" href="https://docs.h5py.org/">h5py</a>, <a class="reference external" href="https://hdf5plugin.readthedocs.io/">hdf5plugin</a>, <a class="reference external" href="https://matplotlib.org/">matplotlib</a>,
-<a class="reference external" href="https://www.wxpython.org/">wxPython</a> , and <a class="reference external" href="https://newville.github.io/wxmplot/">wxmplot</a>, and can be used as a stand-alone GUI
-application or from a Python shell or Jupyter notebook.</p>
+datasets stored in HDF5 files or Zarr stores.  It uses <a class="reference external" href="https://docs.h5py.org/">h5py</a>,
+<a class="reference external" href="https://hdf5plugin.readthedocs.io/">hdf5plugin</a>, <a class="reference external" href="https://zarr.dev/">zarr</a>, and <a class="reference external" href="https://github.com/auxym/zarr-sqlite-python">zarr_sqlite</a> to access data.
+Interactive visualization of scientific data is done with
+<a class="reference external" href="https://matplotlib.org/">matplotlib</a>, <a class="reference external" href="https://www.wxpython.org/">wxpython</a>, and <a class="reference external" href="https://newville.github.io/wxmplot/">wxmplot</a>. Sitka Spruce can be used
+as a stand-alone GUI application or from a Jupyter notebook or plain
+Python shell.</p>
 <p><a class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info reference external" href="https://github.com/xraypy/sitka-spruce"><span>GitHub</span></a>
-<a class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info reference external" href="https://pypi.org/project/sitka-spruce/"><span>PyPI</span></a></p>
+<a class="sd-sphinx-override sd-badge sd-bg-info sd-bg-text-info reference external" href="https://pypi.org/project/sitka-spruce/"><span>PyPI</span></a>
+Latest Release: 0.5.0</p>
 <a class="reference internal image-reference" href="_images/sitka_main_combined.png"><img alt="_images/sitka_main_combined.png" src="_images/sitka_main_combined.png" style="width: 90%;" />
 </a>
 <div class="toctree-wrapper compound">
@@ -135,9 +138,9 @@ application or from a Python shell or Jupyter notebook.</p>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="usage.html">Using Sitka</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="usage.html#running-the-sitka-gui">Running the Sitka GUI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#starting-the-sitka-gui-from-a-command-line">Starting the <cite>sitka</cite> GUI from a command-line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage.html#basic-usage-of-the-sitka-gui">Basic Usage of the Sitka GUI</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage.html#using-sitka-from-a-python-shell-or-jupyter-notebook">Using Sitka from a Python shell or  Jupyter Notebook</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#using-sitka-from-a-python-shell-or-jupyter-notebook">Using Sitka from a Python shell or Jupyter Notebook</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage.html#a-note-on-speed-of-array-selection">A note on speed of Array Selection</a></li>
 </ul>
 </li>
@@ -182,5 +185,5 @@ application or from a Python shell or Jupyter notebook.</p>
   <label class="bz-overlay bz-overlay-primary" for="bz-sidebar-primary"></label>
   <label class="bz-overlay bz-overlay-secondary" for="bz-sidebar-secondary"></label>
   <input type="checkbox" name="bz-sidebar-primary" id="bz-sidebar-primary" aria-label="Toggle section navigation">
-  <input type="checkbox" name="bz-sidebar-secondary" id="bz-sidebar-secondary" aria-label="Toggle table of contents"><script src="_static/documentation_options.js?v=ff822928"></script><script src="_static/doctools.js?v=fd6eb6e6"></script><script src="_static/sphinx_highlight.js?v=6ffebe34"></script><script src="_static/clipboard.min.js?v=a7894cd8"></script><script src="_static/copybutton.js?v=f281be69"></script><script src="_static/design-tabs.js?v=f930bc37"></script><script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script></body>
+  <input type="checkbox" name="bz-sidebar-secondary" id="bz-sidebar-secondary" aria-label="Toggle table of contents"><script src="_static/documentation_options.js?v=1dd76d02"></script><script src="_static/doctools.js?v=fd6eb6e6"></script><script src="_static/sphinx_highlight.js?v=6ffebe34"></script><script src="_static/clipboard.min.js?v=a7894cd8"></script><script src="_static/copybutton.js?v=f281be69"></script><script src="_static/design-tabs.js?v=f930bc37"></script><script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script></body>
 </html>

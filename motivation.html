@@ -6,12 +6,12 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="motivation.html" />
 <meta property="og:site_name" content="Sitka Spruce" />
-<meta property="og:description" content="There are many applications for viewing HDF5 files, and many of the these are written in Python. An incomplete list includes: hdfview from the HDF Group, perhaps the default HDF5 Viewer. This is a ..." />
+<meta property="og:description" content="There are many tools for viewing HDF5 files, including several separate viewers written in Python. An incomplete list includes: hdfview from the HDF Group, perhaps the default HDF5 viewer. This is ..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_motivation_001c3505.png" />
-<meta property="og:image:alt" content="There are many applications for viewing HDF5 files, and many of the these are written in Python. An incomplete list includes: hdfview from the HDF Group, perhaps the default HDF5 Viewer. This is a ..." />
-<meta name="description" content="There are many applications for viewing HDF5 files, and many of the these are written in Python. An incomplete list includes: hdfview from the HDF Group, perhaps the default HDF5 Viewer. This is a ..." />
+<meta property="og:image" content="_images/social_previews/summary_motivation_f52e7eb4.png" />
+<meta property="og:image:alt" content="There are many tools for viewing HDF5 files, including several separate viewers written in Python. An incomplete list includes: hdfview from the HDF Group, perhaps the default HDF5 viewer. This is ..." />
+<meta name="description" content="There are many tools for viewing HDF5 files, including several separate viewers written in Python. An incomplete list includes: hdfview from the HDF Group, perhaps the default HDF5 viewer. This is ..." />
 <meta name="twitter:card" content="summary_large_image" />
 <title>Motivation - Sitka Spruce: Hierarchical Data Browser</title><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="prev" title="Epics NDAttributes" href="ndattrs_page.html"><script data-cfasync="false">(function(){
     const m = localStorage.getItem("breeze-mode") || "auto";
@@ -173,40 +173,41 @@
   </div>
 </div><section id="motivation">
 <span id="id2"></span><h1>Motivation<a class="headerlink" href="#motivation" title="Link to this heading">#</a></h1>
-<p>There are many applications for viewing HDF5 files, and many of the
-these are written in Python.  An incomplete list includes:</p>
+<p>There are many tools for viewing HDF5 files, including several
+separate viewers written in Python.  An incomplete list includes:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p><a class="reference external" href="https://www.hdfgroup.org/download-hdfview/">hdfview</a> from the HDF Group, perhaps the default HDF5 Viewer.
+<li><p><a class="reference external" href="https://www.hdfgroup.org/download-hdfview/">hdfview</a> from the HDF Group, perhaps the default HDF5 viewer.
 This is a Java-based standalone application, and can be used to edit
-HDF5 files.  The graphics and interactivity are very limited.</p></li>
+as well as view HDF5 files.  The graphics are very limited at best,
+and often work poorly, and offer little interactivity.</p></li>
+<li><p><a class="reference external" href="https://github.com/silx-kit/silx">silx</a>      a Python library with a viewing application, also
+using Python/Qt, and good support.</p></li>
+<li><p><a class="reference external" href="https://github.com/nexpy/nexpy">nexpy</a>     a Python library and viewing application,
+specifically for <a class="reference external" href="https://github.com/nexpy/nexusformat">NeXus</a> data, an important subset of HDF5, also
+using Python/Qt, with good support and many useful features.</p></li>
+<li><p><a class="reference external" href="https://myhdf5.hdfgroup.org/">myhdf5</a>    a web-based browser for HDF5 files.</p></li>
+<li><p><a class="reference external" href="https://github.com/silx-kit/h5web">h5web</a>     the base code for <a class="reference external" href="https://myhdf5.hdfgroup.org/">myhdf5</a>, that also includes an
+interface from Jupyter Lab.</p></li>
 <li><p><a class="reference external" href="https://github.com/titusjan/argos">argos</a>     a Python application, using Python/Qt.</p></li>
 <li><p><a class="reference external" href="https://tgwoodcock.github.io/hdf5view/">hdf5view</a>  a Python application, also using Python/Qt.</p></li>
 <li><p><a class="reference external" href="https://github.com/loenard97/hdf5-viewer">hdf5-viewer</a>  a Python application, also using Python/Qt.</p></li>
 <li><p><a class="reference external" href="https://jacobwilliams.github.io/vibehdf5/vibehdf5.html">vibehdf5</a>  a Python application, also using Python/Qt.</p></li>
-<li><p><a class="reference external" href="https://github.com/silx-kit/silx">silx</a>      a Python library with a viewing application, also using Python/Qt.</p></li>
-<li><p><a class="reference external" href="https://github.com/nexpy/nexpy">nexpy</a>     a Python library and viewing application,
-specifically for <a class="reference external" href="https://github.com/nexpy/nexusformat">NeXuS</a> data, an important subset of HDF5, also
-using Python/Qt.</p></li>
-<li><p><a class="reference external" href="https://myhdf5.hdfgroup.org/">myhdf5</a>    a web-based browser for HDF5 files.</p></li>
-<li><p><a class="reference external" href="https://github.com/silx-kit/h5web">h5web</a>     the base code for <a class="reference external" href="https://myhdf5.hdfgroup.org/">myhdf5</a>, that also includes an
-interface from Jupyter Lab.</p></li>
 </ul>
 </div></blockquote>
-<p>Many of these tools are very good, and some have features that you may
-prefer over Sitka Spruce.</p>
-<p>The number of viewers shows that there must be a need for such tools,
-and strongly suggests that the original viewer from the HDF Group is not
-good enough for many use cases. The fact that 6 independent projects
-implement a “general HDF5 viewers” with Python/Qt is fascinating.
-Some of these (silx, nexpy) clearly have other important goals.  Still,
-this suggests that creating another viewer may be worthwhile, especially if
-there are differentiating features and goals.</p>
-<p>Several of these projects (nexpy, silx, h5web) are also somewhat
-associated with synchrotron data, which makes heavy use of HDF5 and
-<a class="reference external" href="https://github.com/nexpy/nexusformat">NeXuS</a>.  Though we work in that same field, and many of these tools
-are very good, we hope we will be forgiven for thinking that there is
-room for one more viewer.</p>
+<p>Several of the Python tools are very good, and may have some features
+that you may prefer over Sitka Spruce.</p>
+<p>The number of viewers shows that the need for such tools is real, and
+strongly suggests that the officially supported <a class="reference external" href="https://www.hdfgroup.org/download-hdfview/">hdfview</a> from the
+HDF Group is unsuitable for serious data visulization and exploration.
+The fact that 6 independent projects implement “general HDF5 viewers”
+with Python/Qt is fascinating.  Several of thse feel like exploratory
+projects, but some (including silx, nexpy) clearly have other
+important goals and are well supported.  And several of these (nexpy,
+silx, h5web) are also associated with synchrotron data, which makes
+heavy use of HDF5 and <a class="reference external" href="https://github.com/nexpy/nexusformat">NeXuS</a>.  Though we work in that same field,
+and many of these tools are very good, we hope we will be forgiven for
+thinking that there is room for one more viewer.</p>
 <p>The features and points of emphasis that we think differentiate
 Sitka Spruce from the existing tools include, in no particular order:</p>
 <blockquote>
@@ -215,33 +216,35 @@ Sitka Spruce from the existing tools include, in no particular order:</p>
 think it is a good choice for a general-purpose GUI application, and
 have written and supported many complex wxPython applications over
 the years.  It also avoids many conflicts that are inherent with two
-separate Qt libraries (PyQt and PySide). WxPython also uses a more
-permissive license than PyQt, which uses the GPL. We respect the
-authors of PyQt and the GPL, and do not want to worry about such
-licensing issues.</p></li>
-<li><p>using <a class="reference external" href="https://www.wxpython.org/">wxPython</a> will also allow Sitka to be used as a reader for
+separate Qt libraries (PyQt and PySide). wxPython also uses a more
+permissive license than PyQt. We respect PyQt’s use of the GPL,
+and do not want to worry about such licensing issues.</p></li>
+<li><p>Using <a class="reference external" href="https://www.wxpython.org/">wxPython</a> will also allow Sitka to be used as a reader for
 tools in the <a class="reference external" href="https://xraypy.github.io/xraylarch/">xraylarch</a> family, including the Larix application
 for XAS data. This is expected in the near future.</p></li>
-<li><p>using <a class="reference external" href="https://newville.github.io/wxmplot/">wxmplot</a> gives publication-quality line plots and 2D
+<li><p>Using <a class="reference external" href="https://newville.github.io/wxmplot/">wxmplot</a> gives publication-quality line plots and 2D
 images from matplotlib, and gives very good interactivity and
-customizability to the end user. Images and Plots are shown in
-separate windows, so that multiple datasets can be viewed at the
-same time and arranged as the user decides.</p></li>
-<li><p>supporting data in both HDF5 (with <a class="reference external" href="https://docs.h5py.org/">h5py</a>) and <a class="reference external" href="https://zarr.dev/">zarr</a> stores.
-The initial release supports Zarr Local File Storage, but other
-stores could be added easily as they become supported by Zarr.</p></li>
-<li><p>having special support for displaying the metadata written to HDF5
+customizability to the end user. In Sitka, Images and Plots are
+displayed in separate windows. This allows multiple datasets to be
+viewed at the same time and arranged as the user decides.</p></li>
+<li><p>Supporting data in plain HDF5 (with <a class="reference external" href="https://docs.h5py.org/">h5py</a>) and <a class="reference external" href="https://zarr.dev/">zarr</a> stores.
+Sitka does not currently have special support for NeXus files, and
+treats them as plain HDF5 files – this is open for discussion and
+may change.  The current release supports Zarr using Local File
+(i.e., Directory) Storage, and also SQLite storage, and other Zarr
+storage backends could be added if needed.</p></li>
+<li><p>Having special support for displaying the metadata written to HDF5
 files for Epics areaDetector files.  At US synchrotron facilities,
 many such HDF5 files are generated. By improving the ability to
 view and use metadata from these files, we hope to encourage
 better use and attention to these metadata capabilities.</p></li>
-<li><p>making it very easy to extract data from the complex data files
+<li><p>Making it very easy to extract data from the complex data files
 for downstream analysis by exporting either selected data arrays,
 the full addresses to data components, or saving extracted data to
 arrays in simpler HDF5 files.</p></li>
-<li><p>making a GUI that can be used as a general-purpose, standalone app
+<li><p>Making a GUI that can be used as a general-purpose, standalone app
 for all users and also as an interactive application from a Python
-shell or Jupyter notebook, improving accessing data within HDF5
+shell or Jupyter notebook, improving access to data within HDF5
 files for exploratory data analysis.</p></li>
 </ul>
 </div></blockquote>
@@ -288,5 +291,5 @@ data processing tools.</p>
   <label class="bz-overlay bz-overlay-primary" for="bz-sidebar-primary"></label>
   <label class="bz-overlay bz-overlay-secondary" for="bz-sidebar-secondary"></label>
   <input type="checkbox" name="bz-sidebar-primary" id="bz-sidebar-primary" aria-label="Toggle section navigation">
-  <input type="checkbox" name="bz-sidebar-secondary" id="bz-sidebar-secondary" aria-label="Toggle table of contents"><script src="_static/documentation_options.js?v=ff822928"></script><script src="_static/doctools.js?v=fd6eb6e6"></script><script src="_static/sphinx_highlight.js?v=6ffebe34"></script><script src="_static/clipboard.min.js?v=a7894cd8"></script><script src="_static/copybutton.js?v=f281be69"></script><script src="_static/design-tabs.js?v=f930bc37"></script><script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script></body>
+  <input type="checkbox" name="bz-sidebar-secondary" id="bz-sidebar-secondary" aria-label="Toggle table of contents"><script src="_static/documentation_options.js?v=1dd76d02"></script><script src="_static/doctools.js?v=fd6eb6e6"></script><script src="_static/sphinx_highlight.js?v=6ffebe34"></script><script src="_static/clipboard.min.js?v=a7894cd8"></script><script src="_static/copybutton.js?v=f281be69"></script><script src="_static/design-tabs.js?v=f930bc37"></script><script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script></body>
 </html>

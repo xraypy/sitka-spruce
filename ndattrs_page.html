@@ -6,12 +6,12 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="ndattrs_page.html" />
 <meta property="og:site_name" content="Sitka Spruce" />
-<meta property="og:description" content="For HDF5 Files saved by the Epics control system’s areaDetector software, Sitka will recognize that an HDF5 file has a Group with an address of entry/instrument/NDAttributes is meant to hold meta-d..." />
+<meta property="og:description" content="For HDF5 Files saved by the Epics control system’s areaDetector software, Sitka will recognize that an HDF5 file has a Group with the address entry/instrument/NDAttributes, which is meant to hold m..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_ndattrs_page_70493e80.png" />
-<meta property="og:image:alt" content="For HDF5 Files saved by the Epics control system’s areaDetector software, Sitka will recognize that an HDF5 file has a Group with an address of entry/instrument/NDAttributes is meant to hold meta-d..." />
-<meta name="description" content="For HDF5 Files saved by the Epics control system’s areaDetector software, Sitka will recognize that an HDF5 file has a Group with an address of entry/instrument/NDAttributes is meant to hold meta-d..." />
+<meta property="og:image" content="_images/social_previews/summary_ndattrs_page_ed6c2d81.png" />
+<meta property="og:image:alt" content="For HDF5 Files saved by the Epics control system’s areaDetector software, Sitka will recognize that an HDF5 file has a Group with the address entry/instrument/NDAttributes, which is meant to hold m..." />
+<meta name="description" content="For HDF5 Files saved by the Epics control system’s areaDetector software, Sitka will recognize that an HDF5 file has a Group with the address entry/instrument/NDAttributes, which is meant to hold m..." />
 <meta name="twitter:card" content="summary_large_image" />
 <title>Epics NDAttributes - Sitka Spruce: Hierarchical Data Browser</title><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Motivation" href="motivation.html"><link rel="prev" title="Named Arrays" href="arrays_page.html"><script data-cfasync="false">(function(){
     const m = localStorage.getItem("breeze-mode") || "auto";
@@ -174,19 +174,19 @@
 </div><section id="epics-ndattributes">
 <span id="ndattrs-page"></span><h1>Epics NDAttributes<a class="headerlink" href="#epics-ndattributes" title="Link to this heading">#</a></h1>
 <p>For HDF5 Files saved by the Epics control system’s areaDetector
-software, Sitka will recognize that an HDF5 file has a Group with an
-address of <code class="docutils literal notranslate"><span class="pre">entry/instrument/NDAttributes</span></code> is meant to hold meta-data
+software, Sitka will recognize that an HDF5 file has a Group with the
+address <code class="docutils literal notranslate"><span class="pre">entry/instrument/NDAttributes</span></code>, which is meant to hold metadata
 for that data acquisition.  For the many synchrotron and user
 facilities using Epics and its areaDetector software, these files will
 be ubiquitous.  Reading and extracting the metadata from these files
 is somewhat challenging for the novice user, as long strings may be stored
 as byte arrays, and times will be stored as an Epics timestamp, offset
 from the standard Unix timestamp by 20 years.</p>
-<p>If the NDAttributes is recognized in an HDF5 file, Sitka will add an
-“Epics NDAttributes” Tab to the Notebook panels.</p>
+<p>If the NDAttributes Group is recognized in an HDF5 file, Sitka will add an
+“Epics NDAttributes” tab to the Notebook panels.</p>
 <a class="reference internal image-reference" href="_images/sitka_ndattrspage.png"><img alt="_images/sitka_ndattrspage.png" src="_images/sitka_ndattrspage.png" style="width: 98%;" />
 </a>
-<p>This page has only one Button to show the attributes in the Table
+<p>This page has only one button to show the attributes in the Table
 display.</p>
 <p>Since the datasets in the <cite>NDAttributes</cite> group will be of uniform
 length (one for each “image” of the data acquisition), a table will be
@@ -194,11 +194,9 @@ made containing all the datasets in this Group.  If the datasets have
 multiple values, the table will have a column for each dataset, such as</p>
 <a class="reference internal image-reference" href="_images/sitka_ndattrs1.png"><img alt="_images/sitka_ndattrs1.png" src="_images/sitka_ndattrs1.png" style="width: 98%;" />
 </a>
-<p>Note that timestamps have been converted to ISO-standard timestamps.</p>
-<p>If the NDattributes have only 1 value, such as with</p>
-<a class="reference internal image-reference" href="_images/sitka_ndattrspage.png"><img alt="_images/sitka_ndattrspage.png" src="_images/sitka_ndattrspage.png" style="width: 98%;" />
-</a>
-<p>then the values will be displayed as key/value pairs, such as</p>
+<p>Note that timestamps have been converted to ISO-standard timestamps.
+If the NDAttributes have only 1 value, then the values will be
+displayed as key/value pairs, such as</p>
 <a class="reference internal image-reference" href="_images/sitka_ndattrs2.png"><img alt="_images/sitka_ndattrs2.png" src="_images/sitka_ndattrs2.png" style="width: 98%;" />
 </a>
 <p>In all cases, the Table display allows the user to export the data
@@ -246,5 +244,5 @@ shown into tab-separated-value files.</p>
   <label class="bz-overlay bz-overlay-primary" for="bz-sidebar-primary"></label>
   <label class="bz-overlay bz-overlay-secondary" for="bz-sidebar-secondary"></label>
   <input type="checkbox" name="bz-sidebar-primary" id="bz-sidebar-primary" aria-label="Toggle section navigation">
-  <input type="checkbox" name="bz-sidebar-secondary" id="bz-sidebar-secondary" aria-label="Toggle table of contents"><script src="_static/documentation_options.js?v=ff822928"></script><script src="_static/doctools.js?v=fd6eb6e6"></script><script src="_static/sphinx_highlight.js?v=6ffebe34"></script><script src="_static/clipboard.min.js?v=a7894cd8"></script><script src="_static/copybutton.js?v=f281be69"></script><script src="_static/design-tabs.js?v=f930bc37"></script><script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script></body>
+  <input type="checkbox" name="bz-sidebar-secondary" id="bz-sidebar-secondary" aria-label="Toggle table of contents"><script src="_static/documentation_options.js?v=1dd76d02"></script><script src="_static/doctools.js?v=fd6eb6e6"></script><script src="_static/sphinx_highlight.js?v=6ffebe34"></script><script src="_static/clipboard.min.js?v=a7894cd8"></script><script src="_static/copybutton.js?v=f281be69"></script><script src="_static/design-tabs.js?v=f930bc37"></script><script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script></body>
 </html>

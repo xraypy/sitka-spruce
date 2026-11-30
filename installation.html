@@ -6,12 +6,12 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="installation.html" />
 <meta property="og:site_name" content="Sitka Spruce" />
-<meta property="og:description" content="Prerequisites: The current version of Sitka Spruce is 0.4.2, released in August, 2026. This is an early release, and development is still active. This version is suitable for testing but may not be..." />
+<meta property="og:description" content="Prerequisites: The current version of Sitka Spruce is 0.5.0, released in November, 2026. This is an early release or beta-testing version. The intended features are working reasonably well and are ..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_installation_42371abb.png" />
-<meta property="og:image:alt" content="Prerequisites: The current version of Sitka Spruce is 0.4.2, released in August, 2026. This is an early release, and development is still active. This version is suitable for testing but may not be..." />
-<meta name="description" content="Prerequisites: The current version of Sitka Spruce is 0.4.2, released in August, 2026. This is an early release, and development is still active. This version is suitable for testing but may not be..." />
+<meta property="og:image" content="_images/social_previews/summary_installation_5130f72b.png" />
+<meta property="og:image:alt" content="Prerequisites: The current version of Sitka Spruce is 0.5.0, released in November, 2026. This is an early release or beta-testing version. The intended features are working reasonably well and are ..." />
+<meta name="description" content="Prerequisites: The current version of Sitka Spruce is 0.5.0, released in November, 2026. This is an early release or beta-testing version. The intended features are working reasonably well and are ..." />
 <meta name="twitter:card" content="summary_large_image" />
 <title>Installation - Sitka Spruce: Hierarchical Data Browser</title><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Using Sitka" href="usage.html"><link rel="prev" title="Sitka Spruce: hierarchical data browser" href="index.html"><script data-cfasync="false">(function(){
     const m = localStorage.getItem("breeze-mode") || "auto";
@@ -175,17 +175,19 @@
 <h1>Installation<a class="headerlink" href="#installation" title="Link to this heading">#</a></h1>
 <section id="prerequisites">
 <h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">#</a></h2>
-<p>The current version of Sitka Spruce is 0.4.2, released in August, 2026.</p>
-<p>This is an early release, and development is still active.  This
-version is suitable for testing but may not be ready for production
-use.  Comments and suggestions are welcome.</p>
-<p>Sitka Spruce requires Python 3.11 or higher and wxPython 4.2.4.  Other
+<p>The current version of Sitka Spruce is 0.5.0, released in November, 2026.</p>
+<p>This is an early release or beta-testing version.  The intended
+features are working reasonably well and are ready for general use.
+That said, real world testing is somewhat limited and development is
+still active.  Some features may change.  Feedback, comments, and
+suggestions are welcome.</p>
+<p>Sitka Spruce requires Python 3.11 or higher and wxPython 4.2.5.  Other
 required packages and minimum versions are listed in the
 <cite>pyproject.toml</cite> file in the source code repository.  All of the
 required dependencies are available from <cite>pip</cite> or on <cite>conda</cite> channels.</p>
-<p>As an important note is that <a class="reference external" href="https://www.wxpython.org/">wxPython</a> is required.  This package is
-available on <a class="reference external" href="https://pypi.python.org/pypi/sitka-spruce">PyPI</a> for MacOS and Windows. For Linux, the libraries
-that <a class="reference external" href="https://www.wxpython.org/">wxPython</a> needs are not always pre-installed, and cannot easily
+<p>Note that <a class="reference external" href="https://www.wxpython.org/">wxPython</a> is required.  This package is available on
+<a class="reference external" href="https://pypi.python.org/pypi/sitka-spruce">PyPI</a> for MacOS and Windows. For Linux, the libraries that
+<a class="reference external" href="https://www.wxpython.org/">wxPython</a> needs are not always pre-installed, and cannot easily be
 bundled in the <a class="reference external" href="https://pypi.python.org/pypi/sitka-spruce">PyPI</a> package.  This is a good reason for using an
 Anaconda Python environment, which provides <cite>wxPython</cite> and the
 libraries it needs through the <cite>conda-forge</cite> repository.</p>
@@ -193,22 +195,22 @@ libraries it needs through the <cite>conda-forge</cite> repository.</p>
 <section id="installation-with-pip">
 <h2>Installation with pip<a class="headerlink" href="#installation-with-pip" title="Link to this heading">#</a></h2>
 <p>For Python installations that have a working <a class="reference external" href="https://www.wxpython.org/">wxPython</a> package, the
-latest version (0.4.2) is available from <a class="reference external" href="https://pypi.python.org/pypi/sitka-spruce">PyPI</a> and can be
+latest version (0.5.0) is available from <a class="reference external" href="https://pypi.python.org/pypi/sitka-spruce">PyPI</a> and can be
 installed with:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pip</span> <span class="n">install</span> <span class="n">sitka</span><span class="o">-</span><span class="n">spruce</span>
 </pre></div>
 </div>
 <p>To install into a new environment in an existing Anaconda Python
 installation, use</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-y<span class="w"> </span>--name<span class="w"> </span>sitka<span class="w"> </span>python&gt;<span class="o">=</span><span class="m">3</span>.13
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-y<span class="w"> </span>--name<span class="w"> </span>sitka<span class="w"> </span><span class="s2">"python&gt;=3.13"</span>
 conda<span class="w"> </span>activate<span class="w"> </span>sitka
-conda<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>numpy<span class="w"> </span>scipy<span class="w"> </span>matplotlib<span class="w"> </span>h5py&gt;<span class="o">=</span><span class="m">3</span>.13<span class="w"> </span>wxpython&gt;<span class="o">=</span><span class="m">4</span>.2.4
+conda<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>numpy<span class="w"> </span>scipy<span class="w"> </span>matplotlib<span class="w"> </span><span class="s2">"h5py&gt;=3.13"</span><span class="w"> </span><span class="s2">"wxpython&gt;=4.2.5"</span>
 pip<span class="w"> </span>install<span class="w"> </span>sitka-spruce
 sitka<span class="w"> </span>-m
 </pre></div>
 </div>
 <p>To install a fresh, stand-alone Anaconda Python installation with Sitka, use</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-O<span class="w"> </span>https://raw.githubusercontent.com/xraypy/sitka-spruce/master/installers/GetSitka.sh
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-O<span class="w"> </span>https://raw.githubusercontent.com/xraypy/sitka-spruce/main/installers/GetSitka.sh
 sh<span class="w"> </span>GetSitka.sh
 </pre></div>
 </div>
@@ -222,7 +224,7 @@ sh<span class="w"> </span>GetSitka.sh
 </section>
 <section id="installation-from-source">
 <h2>Installation from Source<a class="headerlink" href="#installation-from-source" title="Link to this heading">#</a></h2>
-<p>Sitka Spruce is a pure python module, so installation on all platforms can use
+<p>Sitka Spruce is a pure Python module, so installation on all platforms can use
 the source kit and a standard installation using:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">pip</span> <span class="n">install</span> <span class="o">.</span>
 </pre></div>
@@ -242,13 +244,13 @@ or in the “Scripts” folder of your Python environment on Windows.</p>
 </section>
 <section id="license">
 <h2>License<a class="headerlink" href="#license" title="Link to this heading">#</a></h2>
-<p>The source code and documentation for Sitka Source are distributed under the following license:</p>
+<p>The source code and documentation for Sitka Spruce are distributed under the following license:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">MIT</span> <span class="n">License</span>
 
 <span class="n">Copyright</span> <span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="mi">2026</span> <span class="n">Matthew</span> <span class="n">Newville</span><span class="p">,</span> <span class="n">The</span> <span class="n">University</span> <span class="n">of</span> <span class="n">Chicago</span>
 
 <span class="n">Permission</span> <span class="ow">is</span> <span class="n">hereby</span> <span class="n">granted</span><span class="p">,</span> <span class="n">free</span> <span class="n">of</span> <span class="n">charge</span><span class="p">,</span> <span class="n">to</span> <span class="nb">any</span> <span class="n">person</span> <span class="n">obtaining</span> <span class="n">a</span> <span class="n">copy</span>
-<span class="n">of</span> <span class="n">this</span> <span class="n">software</span> <span class="ow">and</span> <span class="n">associated</span> <span class="n">documentation</span> <span class="n">files</span> <span class="p">(</span><span class="n">the</span> <span class="s2">&quot;Software&quot;</span><span class="p">),</span> <span class="n">to</span> <span class="n">deal</span>
+<span class="n">of</span> <span class="n">this</span> <span class="n">software</span> <span class="ow">and</span> <span class="n">associated</span> <span class="n">documentation</span> <span class="n">files</span> <span class="p">(</span><span class="n">the</span> <span class="s2">"Software"</span><span class="p">),</span> <span class="n">to</span> <span class="n">deal</span>
 <span class="ow">in</span> <span class="n">the</span> <span class="n">Software</span> <span class="n">without</span> <span class="n">restriction</span><span class="p">,</span> <span class="n">including</span> <span class="n">without</span> <span class="n">limitation</span> <span class="n">the</span> <span class="n">rights</span>
 <span class="n">to</span> <span class="n">use</span><span class="p">,</span> <span class="n">copy</span><span class="p">,</span> <span class="n">modify</span><span class="p">,</span> <span class="n">merge</span><span class="p">,</span> <span class="n">publish</span><span class="p">,</span> <span class="n">distribute</span><span class="p">,</span> <span class="n">sublicense</span><span class="p">,</span> <span class="ow">and</span><span class="o">/</span><span class="ow">or</span> <span class="n">sell</span>
 <span class="n">copies</span> <span class="n">of</span> <span class="n">the</span> <span class="n">Software</span><span class="p">,</span> <span class="ow">and</span> <span class="n">to</span> <span class="n">permit</span> <span class="n">persons</span> <span class="n">to</span> <span class="n">whom</span> <span class="n">the</span> <span class="n">Software</span> <span class="ow">is</span>
@@ -257,7 +259,7 @@ or in the “Scripts” folder of your Python environment on Windows.</p>
 <span class="n">The</span> <span class="n">above</span> <span class="n">copyright</span> <span class="n">notice</span> <span class="ow">and</span> <span class="n">this</span> <span class="n">permission</span> <span class="n">notice</span> <span class="n">shall</span> <span class="n">be</span> <span class="n">included</span> <span class="ow">in</span> <span class="nb">all</span>
 <span class="n">copies</span> <span class="ow">or</span> <span class="n">substantial</span> <span class="n">portions</span> <span class="n">of</span> <span class="n">the</span> <span class="n">Software</span><span class="o">.</span>
 
-<span class="n">THE</span> <span class="n">SOFTWARE</span> <span class="n">IS</span> <span class="n">PROVIDED</span> <span class="s2">&quot;AS IS&quot;</span><span class="p">,</span> <span class="n">WITHOUT</span> <span class="n">WARRANTY</span> <span class="n">OF</span> <span class="n">ANY</span> <span class="n">KIND</span><span class="p">,</span> <span class="n">EXPRESS</span> <span class="n">OR</span>
+<span class="n">THE</span> <span class="n">SOFTWARE</span> <span class="n">IS</span> <span class="n">PROVIDED</span> <span class="s2">"AS IS"</span><span class="p">,</span> <span class="n">WITHOUT</span> <span class="n">WARRANTY</span> <span class="n">OF</span> <span class="n">ANY</span> <span class="n">KIND</span><span class="p">,</span> <span class="n">EXPRESS</span> <span class="n">OR</span>
 <span class="n">IMPLIED</span><span class="p">,</span> <span class="n">INCLUDING</span> <span class="n">BUT</span> <span class="n">NOT</span> <span class="n">LIMITED</span> <span class="n">TO</span> <span class="n">THE</span> <span class="n">WARRANTIES</span> <span class="n">OF</span> <span class="n">MERCHANTABILITY</span><span class="p">,</span>
 <span class="n">FITNESS</span> <span class="n">FOR</span> <span class="n">A</span> <span class="n">PARTICULAR</span> <span class="n">PURPOSE</span> <span class="n">AND</span> <span class="n">NONINFRINGEMENT</span><span class="o">.</span> <span class="n">IN</span> <span class="n">NO</span> <span class="n">EVENT</span> <span class="n">SHALL</span> <span class="n">THE</span>
 <span class="n">AUTHORS</span> <span class="n">OR</span> <span class="n">COPYRIGHT</span> <span class="n">HOLDERS</span> <span class="n">BE</span> <span class="n">LIABLE</span> <span class="n">FOR</span> <span class="n">ANY</span> <span class="n">CLAIM</span><span class="p">,</span> <span class="n">DAMAGES</span> <span class="n">OR</span> <span class="n">OTHER</span>
@@ -332,5 +334,5 @@ or in the “Scripts” folder of your Python environment on Windows.</p>
   <label class="bz-overlay bz-overlay-primary" for="bz-sidebar-primary"></label>
   <label class="bz-overlay bz-overlay-secondary" for="bz-sidebar-secondary"></label>
   <input type="checkbox" name="bz-sidebar-primary" id="bz-sidebar-primary" aria-label="Toggle section navigation">
-  <input type="checkbox" name="bz-sidebar-secondary" id="bz-sidebar-secondary" aria-label="Toggle table of contents"><script src="_static/documentation_options.js?v=ff822928"></script><script src="_static/doctools.js?v=fd6eb6e6"></script><script src="_static/sphinx_highlight.js?v=6ffebe34"></script><script src="_static/clipboard.min.js?v=a7894cd8"></script><script src="_static/copybutton.js?v=f281be69"></script><script src="_static/design-tabs.js?v=f930bc37"></script><script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script></body>
+  <input type="checkbox" name="bz-sidebar-secondary" id="bz-sidebar-secondary" aria-label="Toggle table of contents"><script src="_static/documentation_options.js?v=1dd76d02"></script><script src="_static/doctools.js?v=fd6eb6e6"></script><script src="_static/sphinx_highlight.js?v=6ffebe34"></script><script src="_static/clipboard.min.js?v=a7894cd8"></script><script src="_static/copybutton.js?v=f281be69"></script><script src="_static/design-tabs.js?v=f930bc37"></script><script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script></body>
 </html>

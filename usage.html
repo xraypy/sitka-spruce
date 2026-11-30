@@ -6,12 +6,12 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="usage.html" />
 <meta property="og:site_name" content="Sitka Spruce" />
-<meta property="og:description" content="In this section, we’ll give information for starting the Sitka GUI, loading, and using datafiles. Running the Sitka GUI: Sitka can be used as a stand-alone GUI application or from a Python REPL or ..." />
+<meta property="og:description" content="In this section, we’ll give information for starting the Sitka GUI, loading, and using datafiles. The Sitka GUI can be used as a stand-alone GUI application or from within a Python REPL or Jupyter ..." />
 <meta property="og:image:width" content="1146" />
 <meta property="og:image:height" content="600" />
-<meta property="og:image" content="_images/social_previews/summary_usage_87545b51.png" />
-<meta property="og:image:alt" content="In this section, we’ll give information for starting the Sitka GUI, loading, and using datafiles. Running the Sitka GUI: Sitka can be used as a stand-alone GUI application or from a Python REPL or ..." />
-<meta name="description" content="In this section, we’ll give information for starting the Sitka GUI, loading, and using datafiles. Running the Sitka GUI: Sitka can be used as a stand-alone GUI application or from a Python REPL or ..." />
+<meta property="og:image" content="_images/social_previews/summary_usage_ae478b96.png" />
+<meta property="og:image:alt" content="In this section, we’ll give information for starting the Sitka GUI, loading, and using datafiles. The Sitka GUI can be used as a stand-alone GUI application or from within a Python REPL or Jupyter ..." />
+<meta name="description" content="In this section, we’ll give information for starting the Sitka GUI, loading, and using datafiles. The Sitka GUI can be used as a stand-alone GUI application or from within a Python REPL or Jupyter ..." />
 <meta name="twitter:card" content="summary_large_image" />
 <title>Using Sitka - Sitka Spruce: Hierarchical Data Browser</title><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Image Display" href="image_display.html"><link rel="prev" title="Installation" href="installation.html"><script data-cfasync="false">(function(){
     const m = localStorage.getItem("breeze-mode") || "auto";
@@ -174,13 +174,11 @@
 </div><section id="using-sitka">
 <h1>Using Sitka<a class="headerlink" href="#using-sitka" title="Link to this heading">#</a></h1>
 <p>In this section, we’ll give information for starting the Sitka GUI,
-loading, and using datafiles.</p>
-<section id="running-the-sitka-gui">
-<h2>Running the Sitka GUI<a class="headerlink" href="#running-the-sitka-gui" title="Link to this heading">#</a></h2>
-<p>Sitka can be used as a stand-alone GUI application or from a Python
-REPL or Jupyter Notebook.</p>
-<section id="using-the-command-line-sitka-program">
-<h3>Using the command-line <cite>sitka</cite> program<a class="headerlink" href="#using-the-command-line-sitka-program" title="Link to this heading">#</a></h3>
+loading, and using datafiles.  The Sitka GUI can be used as a
+stand-alone GUI application or from within a Python REPL or Jupyter
+Notebook.</p>
+<section id="starting-the-sitka-gui-from-a-command-line">
+<h2>Starting the <cite>sitka</cite> GUI from a command-line<a class="headerlink" href="#starting-the-sitka-gui-from-a-command-line" title="Link to this heading">#</a></h2>
 <p>To run sitka from a command-line terminal, use</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sitka
 </pre></div>
@@ -190,37 +188,47 @@ datasets, as with</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sitka<span class="w"> </span>-d<span class="w"> </span>/home/User/data
 </pre></div>
 </div>
-</section>
 <section id="creating-and-using-a-desktop-shortcut">
 <h3>Creating and Using a Desktop shortcut<a class="headerlink" href="#creating-and-using-a-desktop-shortcut" title="Link to this heading">#</a></h3>
-<p>If you have created the desktop shortcut (see
-<a class="reference internal" href="installation.html#desktop-shortcut"><span class="std std-ref">Creating the Desktop Shortcut</span></a>), then clicking on that should launch the main
-Sitka application.</p>
+<p>To create a Desktop shortcut for Sitka, use</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sitka<span class="w"> </span>-m
+</pre></div>
+</div>
+<p>From a command-line terminal.  Once created, you can double-click on
+that desktop shortcut (see <a class="reference internal" href="installation.html#desktop-shortcut"><span class="std std-ref">Creating the Desktop Shortcut</span></a>), then clicking on
+that should launch the main Sitka application.</p>
 </section>
 </section>
 <section id="basic-usage-of-the-sitka-gui">
 <h2>Basic Usage of the Sitka GUI<a class="headerlink" href="#basic-usage-of-the-sitka-gui" title="Link to this heading">#</a></h2>
-<p>On Startup the Sitka GUI will look like this:</p>
+<p>On startup, the Sitka GUI will look like this:</p>
 <a class="reference internal image-reference" href="_images/sitka_start.png"><img alt="_images/sitka_start.png" src="_images/sitka_start.png" style="width: 98%;" />
 </a>
 <p>with an empty panel in the upper left.  To read in data from an HDF5
-file or Zarr directory store using the File -&gt; Read Data File, or
-Ctrl-O (Option-O on MacOS), or simply drag the file on the Data Tree
+file or Zarr directory store, use File -&gt; Read Data File, or
+Ctrl-O (Option-O on macOS), or simply drag the file on the Data Tree
 portion of the Sitka app. The file will be opened and shown in the
 Data Tree section of the Window.  Sitka always opens the files in
 “read only” mode, and will not ever write to the data files you open.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The examples shown throughout this document can retrieved by
-downloading and running the <a class="reference external" href="https://raw.githubusercontent.com/xraypy/sitka-spruce/refs/heads/main/examples/get_sitka_examples.py">get_sitka_examples.py</a> script.</p>
+<p>The examples shown here can be downloaded by running the
+<a class="reference external" href="https://raw.githubusercontent.com/xraypy/sitka-spruce/refs/heads/main/examples/get_sitka_examples.py">get_sitka_examples.py</a> script.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Zarr can support multiple storage formats.  At this writing, both
+FileStorage (that is, using the the native filesystem folder
+structure) and SQLiteStore (that is, using an SQLite3 datafile) are
+supported.</p>
 </div>
 <section id="overview-of-the-main-sitka-window">
 <h3>Overview of the main Sitka Window<a class="headerlink" href="#overview-of-the-main-sitka-window" title="Link to this heading">#</a></h3>
 <a class="reference internal image-reference" href="_images/sitka_main_annotated.png"><img alt="_images/sitka_main_annotated.png" src="_images/sitka_main_annotated.png" style="width: 98%;" />
 </a>
-<p>The main window is broken into several sections, as shown above.  This should be
-familiar to anyone who has used one of the other HDF5 viewers (see
-<a class="reference internal" href="motivation.html#motivation"><span class="std std-ref">Motivation</span></a> for a partial list).</p>
+<p>The main window is broken into several sections, as shown above.  This
+should be familiar to anyone who has used one of the other HDF5
+viewers (see <a class="reference internal" href="motivation.html#motivation"><span class="std std-ref">Motivation</span></a> for a partial list).</p>
 <blockquote>
 <div><ul class="simple">
 <li><p>A <strong>Data Tree</strong> in the upper left lets you browse through the
@@ -235,14 +243,14 @@ Group or Dataset.</p></li>
 and display multi-dimensional arrays, and have similar forms, with
 the sections shown in the screenshot above.</p></li>
 <li><p>An <strong>Array Selection</strong> panel in the upper section of the
-notebook page allows you to select one more dimensions of the Array
+notebook page allows you to select one or more dimensions of the Array
 data.</p></li>
 <li><p>A <strong>Dimension Reduction</strong> panel in the middle section of the
 notebook page allows you to select how to “reduce” other dimensions
 of the dataset, either selecting a single element or a range of
 values to sum. See <a class="reference internal" href="#dimreduce-panel"><span class="std std-ref">The Dimension Reduction Panel</span></a> for more details.</p></li>
 <li><p>An <strong>Array Saving</strong> panel at the bottom of the notebook page allows
-you give a name to the array selected, which can then be shown
+you to give a name to the array selected, which can then be shown
 or exported later. See <a class="reference internal" href="#save-arrays"><span class="std std-ref">Saving Arrays by Name</span></a> and <a class="reference internal" href="#copy-address"><span class="std std-ref">Copying the Array Address</span></a>
 for details.</p></li>
 </ul>
@@ -255,7 +263,7 @@ detail in a separate section:</p>
 <li><p><a class="reference internal" href="image_display.html#image-display"><span class="std std-ref">Image Display</span></a></p></li>
 <li><p><a class="reference internal" href="xyplot_display.html#xyplot-display"><span class="std std-ref">XY Plots</span></a></p></li>
 <li><p><a class="reference internal" href="table_display.html#table-display"><span class="std std-ref">Table Display</span></a></p></li>
-<li><p><a class="reference internal" href="arrays_page.html#arrays-page"><span class="std std-ref">Named Arrays</span></a></p></li>
+<li><p><a class="reference internal" href="arrays_page.html#namedarrays-page"><span class="std std-ref">Named Arrays</span></a></p></li>
 </ul>
 </div></blockquote>
 <p>In the following sections we discuss common features for many of these
@@ -267,8 +275,8 @@ panels.</p>
 saved to a named array, which allows it to be used later (and without
 having to re-extract it from the file).  In the lower panel, simply
 typing a name (which must follow the valid conventions for a Python
-variable: A letter or underscore followed by any number of letters,
-numbers, or underscore) and hitting return or the “Save Array” button
+variable: a letter or underscore followed by any number of letters,
+numbers, or underscores) and hitting return or the “Save Array” button
 will save the array by name.  By default, this will ask to verify
 overwriting an existing array, but this can be controlled with the
 “Verify Overwrite” checkbox.</p>
@@ -282,12 +290,12 @@ Ctrl-C (Option-C on macOS), or hitting the “Copy Address” button above
 the Notebook pages will copy the Python syntax for the array address
 to the system clipboard.  For an image display that sums over a
 selected number of frames, the copied address may look like</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="s1">&#39;myeiger_file.h5&#39;</span><span class="p">][</span><span class="s1">&#39;/entry/data/data&#39;</span><span class="p">][</span><span class="mi">10</span><span class="p">:</span><span class="mi">20</span><span class="p">,:,:]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="s1">'myeiger_file.h5'</span><span class="p">][</span><span class="s1">'/entry/data/data'</span><span class="p">][</span><span class="mi">10</span><span class="p">:</span><span class="mi">20</span><span class="p">,:,:]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>If your are using Sitka from A Jupyter notebook or Python shell, you
-may need to pre-pend the address to the Sitka datasets, as with</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">myimage</span> <span class="o">=</span> <span class="n">sview</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">datasets</span><span class="p">[</span><span class="s1">&#39;myeiger_file.h5&#39;</span><span class="p">][</span><span class="s1">&#39;/entry/data/data&#39;</span><span class="p">][</span><span class="mi">10</span><span class="p">:</span><span class="mi">20</span><span class="p">,:,:]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<p>If you are using Sitka from a Jupyter notebook or Python shell, you
+may need to prepend the address to the Sitka datasets, as with</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">myimage</span> <span class="o">=</span> <span class="n">sview</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">datasets</span><span class="p">[</span><span class="s1">'myeiger_file.h5'</span><span class="p">][</span><span class="s1">'/entry/data/data'</span><span class="p">][</span><span class="mi">10</span><span class="p">:</span><span class="mi">20</span><span class="p">,:,:]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -303,17 +311,18 @@ the table in the “Info Section” to a tab-separated file.</p>
 <p>The “Dimension Reduction” panel assists you in converting
 multi-dimensional datasets into 1- and 2-dimensional arrays for XY
 plots, image display, and table display.</p>
-<p>This panel might looks like this:</p>
+<p>This panel might look like this:</p>
 <a class="reference internal image-reference" href="_images/sitka_dimreduce.png"><img alt="_images/sitka_dimreduce.png" src="_images/sitka_dimreduce.png" style="width: 98%;" />
 </a>
-<p>Here, dimensions 0 and 1 are “grayed out”, so must have been selected as the Y
-or X arrays for an image or table display.  The remaining dimension has 2048
-points, and selections here tell Sitka how to turn this data into a single
-dimension, to reduce the 3-dimensional data to 2-dimensions for display. The
-example here will select a <strong>single</strong> value, pixel 1024 out of 2048.  The Method
-selection of <strong>single</strong> can be changed to <strong>sum</strong> or <strong>mean</strong>, and then a Min
-and Max value can be chosen to select a “slice” of the array dimension to sum
-(and perhaps divide by the number of points to give the mean value).</p>
+<p>Here, dimensions 1 and 2 are disabled or “grayed out”, so must have
+been selected as the Y or X arrays for an image or table display.  The
+remaining dimension has 270 points, and selections here tella Sitka
+how to turn this data into a single dimension, to reduce the
+3-dimensional data to 2 dimensions for display. The example here will
+select a <strong>sum</strong> value, pixels 0 to 270 – all the data.  The method
+can be one of <strong>sum</strong>, <strong>mean</strong>, or <strong>single</strong>, and the Min and Max
+value chosen to select a “slice” of the array dimension to sum (and
+perhaps divide by the number of points to give the mean value).</p>
 <p>If choosing a slice range for <strong>sum</strong> or <strong>mean</strong>, you can check the “Fix Width”
 box.  With this checked, changing either the Min or Max value (with the arrows
 or by typing in a number) will update both values to try to preserve their
@@ -321,14 +330,14 @@ difference.  You can change the size of the step taken by the arrow with the
 “Min/Max Step Size” selection - this has a pre-loaded set of choices, but you
 can enter any integer step size you like.</p>
 <p>Finally, if you check the “Auto Update” box, then changing the Min or
-Max value will update the display to reflect the newly sliced data.</p>
+Max value will update the displayed data to reflect the newly sliced data.</p>
 </section>
 </section>
 <section id="using-sitka-from-a-python-shell-or-jupyter-notebook">
-<h2>Using Sitka from a Python shell or  Jupyter Notebook<a class="headerlink" href="#using-sitka-from-a-python-shell-or-jupyter-notebook" title="Link to this heading">#</a></h2>
+<h2>Using Sitka from a Python shell or Jupyter Notebook<a class="headerlink" href="#using-sitka-from-a-python-shell-or-jupyter-notebook" title="Link to this heading">#</a></h2>
 <p>An important feature of Sitka is the ability to run it from within a Python REPL
-shell  or Jupyter notebook that is connected to your computer (that is, supports
-drawing to  your local screen).  THis will give the ability to have an interactive
+shell or Jupyter notebook that is connected to your computer (that is, supports
+drawing to your local screen).  This will give the ability to have an interactive
 graphical exploration of the data in your Python session or Jupyter notebook.
 To do this, use:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sitka_spruce</span><span class="w"> </span><span class="kn">import</span> <span class="n">sitka_viewer</span>
@@ -336,7 +345,7 @@ To do this, use:</p>
 </pre></div>
 </div>
 <p>You can also optionally specify a directory from which to read datasets with</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">sview</span> <span class="o">=</span> <span class="n">sitka_viewer</span><span class="p">(</span><span class="n">folder</span><span class="o">=</span><span class="s1">&#39;/home/User/data&#39;</span><span class="p">)</span>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">sview</span> <span class="o">=</span> <span class="n">sitka_viewer</span><span class="p">(</span><span class="n">folder</span><span class="o">=</span><span class="s1">'/home/User/data'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>This will launch the Sitka GUI application as shown above in a new Window,
@@ -347,106 +356,28 @@ you to use the shell or notebook to access the data in the Sitka Viewer, either
 adding datasets to the GUI or pulling arrays from the GUI into the
 shell.  For example, if you have a dataset called “mydata.h5” with a dataset
 “/entry/data/data”, you can load and visualize data as with the
-standalone application.  You can also use the shell or notebook to
-access the data in the Sitka Viewer, either adding datasets to the GUI
-or pulling arrays from the GUI into the shell.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/usr/bin/env python</span>
-<span class="c1"># coding: utf-8</span>
-
-<span class="c1"># This notebook demonstrates using the Sitka Data Viewer within a Jupyter Notebook.</span>
-<span class="c1">#</span>
-<span class="c1"># Sitka is an interactive viewer for HDF5 files and Zarr stores.  Using it from</span>
-<span class="c1"># Jupyter allows you to</span>
-<span class="c1">#    1.  use the GUI to browse and explore the data and choose which datasets and arrays to work with in the Jupyter session.</span>
-<span class="c1">#    2.  push nd-arrays from your Jupyter notebook into the Sitka GUI, allowing you to use it for visualization and exporting multiple arrays to HDF5 files.</span>
-<span class="c1">#</span>
-<span class="c1">#</span>
-<span class="c1"># Since you can easily move data between the Jupyter session and the Sitka viewer, you can use Sitka as a visualization and extraction tool for nd-arrays in your Jupyter notebooks.</span>
-
-<span class="c1"># In[1]:</span>
-<span class="c1"># Step 0: if not already downloaded, get the Sitka example files</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="n">xrfmap1</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">&#39;xrf_map_seed.h5&#39;</span><span class="p">)</span>
-<span class="k">if</span> <span class="ow">not</span> <span class="n">xrfmap1</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Downloading Sitka Examples&quot;</span><span class="p">)</span>
-    <span class="kn">import</span><span class="w"> </span><span class="nn">get_sitka_examples</span>
-
-<span class="n">filelist</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Files: &quot;</span><span class="p">,</span> <span class="n">filelist</span><span class="p">)</span>
-
-<span class="c1"># In[2]:</span>
-<span class="c1"># Step 1: import and start the Sitka Viewer</span>
-<span class="c1"># This will show the Sitka GUI in a separate window,</span>
-<span class="c1"># and read in all the data HDF5/Zarr files in the current folder.</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">sitka_spruce</span><span class="w"> </span><span class="kn">import</span> <span class="n">sitka_viewer</span>
-<span class="n">sview</span> <span class="o">=</span> <span class="n">sitka_viewer</span><span class="p">(</span><span class="n">folder</span><span class="o">=</span><span class="s1">&#39;.&#39;</span><span class="p">)</span>
-
-<span class="c1"># In[3]:</span>
-<span class="c1"># The Sitka Viewer holds its data in the `data` attribute of the Sitka_Viewer, this has a</span>
-<span class="c1"># has a few useful attributes.</span>
-<span class="c1">#</span>
-<span class="c1"># And the Sitka Viewer has a few useful methods for accessing its data:</span>
-<span class="c1"># First, its &quot;data&quot; attribute really holds the data and can be accessed with:</span>
-<span class="c1">#    data.datasets           dict of {Filename: Data Object (h5py.File or zarr.Group)}</span>
-<span class="c1">#    data.arrays             dict of {Name: ndarray} for named arrays</span>
-<span class="c1">#    data.array_addrs        dict of {Name: access string} for how named arrays were created</span>
-<span class="c1">#    data.export_hdf5(filename, list_of_arraynames)  export a list of named arrays to an HDF5 file.</span>
-<span class="c1">#</span>
-<span class="c1"># Second, the Sitka Viewer has methods to add a dataset (and HDF5 File, Group, Dataset or Zarr Group, Array),</span>
-<span class="c1"># or a plain nd-array:</span>
-<span class="c1">#    add_dataset(filename, fileroot)    add a dataset into Sitka</span>
-<span class="c1">#    add_array(arrayname, ndarray)      add an array into the list of named arrays</span>
-
-
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Datasets: &#39;</span><span class="p">,</span> <span class="n">sview</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">datasets</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Named Arrays: &#39;</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">sview</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">arrays</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
-
-<span class="c1"># datasets[&#39;Eiger9M_example.h5&#39;][&#39;entry/data/data&#39;][0,:,:]</span>
-
-<span class="c1"># In[4]:</span>
-<span class="c1"># if you copy an address with Ctrl-C in the Sitka window, you can paste it here and use it to extract data:</span>
-
-<span class="c1">##  Ctrl-V might give something like</span>
-<span class="c1">##       [&#39;xrf_map_seed.h5&#39;][&#39;xrfmap/mca/counts&#39;][:,:,250:350].sum(axis=2)</span>
-<span class="c1">##  in this session, you cand use that from `sview.data.datasets`:</span>
-<span class="n">map1</span> <span class="o">=</span> <span class="n">sview</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">datasets</span><span class="p">[</span><span class="s1">&#39;xrf_map_seed.h5&#39;</span><span class="p">][</span><span class="s1">&#39;xrfmap/mca/counts&#39;</span><span class="p">][:,:,</span><span class="mi">250</span><span class="p">:</span><span class="mi">350</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-
-<span class="c1"># now that you have the address to get slice of that array, you can easily get another slice of the data:</span>
-
-<span class="n">map2</span> <span class="o">=</span> <span class="n">sview</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">datasets</span><span class="p">[</span><span class="s1">&#39;xrf_map_seed.h5&#39;</span><span class="p">][</span><span class="s1">&#39;xrfmap/mca/counts&#39;</span><span class="p">][:,:,</span><span class="mi">350</span><span class="p">:</span><span class="mi">450</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="n">map1</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">map1</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
-
-<span class="c1"># now you have all of Python to do some work on those arrays.  As a simple example,</span>
-<span class="c1"># we&#39;l take the square of th difference of the two arrays:</span>
-
-<span class="n">mapx</span> <span class="o">=</span> <span class="p">(</span><span class="n">map2</span><span class="o">-</span><span class="n">map1</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
-
-<span class="c1"># and now we put that back into Sitka  for viewing</span>
-<span class="n">sview</span><span class="o">.</span><span class="n">add_array</span><span class="p">(</span><span class="s1">&#39;xrf_diff1&#39;</span><span class="p">,</span> <span class="n">mapx</span><span class="p">,</span> <span class="s2">&quot;(map2-map1)**2&quot;</span><span class="p">)</span>
-
-<span class="c1"># The &quot;Named Arrays&quot; Page should be shown... click on &#39;xrf_diff1&#39; and then &quot;Plot Current&quot;</span>
-</pre></div>
-</div>
+standalone application.
+.. literalinclude:: ../examples/jupyter_sitka.py</p>
 <p>With this approach, you can quickly load and explore your datasets and
 extract and use the arrays you want for downstream processing.   That is,
 Sitka can act as a general-purpose viewer of 1-D and 2-D arrays.  With the
 ability to save named arrays to an external HDF5 file, Sitka also gives you
-a convenient way to save and later extract data data.</p>
+a convenient way to save and later extract data.</p>
 </section>
 <section id="a-note-on-speed-of-array-selection">
 <h2>A note on speed of Array Selection<a class="headerlink" href="#a-note-on-speed-of-array-selection" title="Link to this heading">#</a></h2>
-<p>HDF5 and Zarr hold data in chunks of binary data on disk, with
+<p>Both HDF5 and Zarr hold data in chunks of binary data on disk, with
 optional compression.  These settings are displayed in the Info
 section.</p>
-<p>Extracting data from HDF5 and Zarr may no be instantaneous.  In
+<p>Extracting data from HDF5 and Zarr may not be instantaneous.  In
 certain cases, it may even appear to be “slow”.  The extraction speed
 can depend greatly on the chunking and compression used, and the data
 size.  We will assert that the speed of extracting data from HDF5
 files is fully within the HDF5 library, and not because “Python is
-slow” or “matplotlib is slow” or “wxPython is slow”.  If you have
+slow” or “matplotlib is slow” or “wxPython is slow”.  We have a bit
+less experience with Zarr, but it also appears that it is extracting
+the compressed, chuncked data from disk is typically slower than
+feeding it through the analysis and visualization tools.  If you have
 suggestions for speeding up data extraction or display, we’ll be happy
 to hear them.</p>
 </section>
@@ -467,8 +398,7 @@ to hear them.</p>
   
     <nav class="bz-sidebar-toc" aria-label="Table of contents">
   <p>On this page</p><ul>
-<li><a class="reference internal" href="#running-the-sitka-gui">Running the Sitka GUI</a><ul>
-<li><a class="reference internal" href="#using-the-command-line-sitka-program">Using the command-line <cite>sitka</cite> program</a></li>
+<li><a class="reference internal" href="#starting-the-sitka-gui-from-a-command-line">Starting the <cite>sitka</cite> GUI from a command-line</a><ul>
 <li><a class="reference internal" href="#creating-and-using-a-desktop-shortcut">Creating and Using a Desktop shortcut</a></li>
 </ul>
 </li>
@@ -480,7 +410,7 @@ to hear them.</p>
 <li><a class="reference internal" href="#the-dimension-reduction-panel">The Dimension Reduction Panel</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#using-sitka-from-a-python-shell-or-jupyter-notebook">Using Sitka from a Python shell or  Jupyter Notebook</a></li>
+<li><a class="reference internal" href="#using-sitka-from-a-python-shell-or-jupyter-notebook">Using Sitka from a Python shell or Jupyter Notebook</a></li>
 <li><a class="reference internal" href="#a-note-on-speed-of-array-selection">A note on speed of Array Selection</a></li>
 </ul></nav>
   
@@ -524,5 +454,5 @@ to hear them.</p>
   <label class="bz-overlay bz-overlay-primary" for="bz-sidebar-primary"></label>
   <label class="bz-overlay bz-overlay-secondary" for="bz-sidebar-secondary"></label>
   <input type="checkbox" name="bz-sidebar-primary" id="bz-sidebar-primary" aria-label="Toggle section navigation">
-  <input type="checkbox" name="bz-sidebar-secondary" id="bz-sidebar-secondary" aria-label="Toggle table of contents"><script src="_static/documentation_options.js?v=ff822928"></script><script src="_static/doctools.js?v=fd6eb6e6"></script><script src="_static/sphinx_highlight.js?v=6ffebe34"></script><script src="_static/clipboard.min.js?v=a7894cd8"></script><script src="_static/copybutton.js?v=f281be69"></script><script src="_static/design-tabs.js?v=f930bc37"></script><script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script></body>
+  <input type="checkbox" name="bz-sidebar-secondary" id="bz-sidebar-secondary" aria-label="Toggle table of contents"><script src="_static/documentation_options.js?v=1dd76d02"></script><script src="_static/doctools.js?v=fd6eb6e6"></script><script src="_static/sphinx_highlight.js?v=6ffebe34"></script><script src="_static/clipboard.min.js?v=a7894cd8"></script><script src="_static/copybutton.js?v=f281be69"></script><script src="_static/design-tabs.js?v=f930bc37"></script><script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script></body>
 </html>
