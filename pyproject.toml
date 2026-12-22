@@ -51,9 +51,6 @@ dependencies = [
    "numpy>=2.2",
    "h5py>=3.13",
    "hdf5plugin>=7.0",
-   "zarr>=3.1",
-   "zarr-sqlite",
-   "fsspec",
    "asteval>=1.0.9",
    "darkdetect",
    "pyobjc-framework-Cocoa; platform_system == 'Darwin'",
@@ -74,6 +71,7 @@ Tracker = "https://github.com/xraypy/sitka-spruce/issues"
 
 [project.optional-dependencies]
 dev = ["build", "twine"]
+zarr = ["zarr>=3.1", "zarr-sqlite", "fsspec"]
 s3 =  ["s3fs"]
 
 doc = ["sphinx",

@@ -7,8 +7,14 @@ import h5py
 import sqlite3
 import stat
 
-import zarr
-from zarr_sqlite import SQLiteStore
+try:
+    import zarr
+except ImportError:
+    zarr = None
+try:
+    from zarr_sqlite import SQLiteStore
+except:
+    SQLiteStore - None
 
 import numpy as np
 from pathlib import Path
@@ -20,12 +26,22 @@ from .logger import get_logger
 # epics epoch is Jan 1, 1990: offset to Unix Timestamp
 EPICS2UNIX_EPOCH = 631152000.0
 
-FILE_OPENERS = {'hdf5': h5py.File, 'h5': h5py.File, 'zarr_filestore': zarr.open}
-
+FILE_OPENERS = {'hdf5': h5py.File, 'h5': h5py.File}
 COMMONTYPES = (int, float, complex, str, bytes, bool, list, tuple, np.ndarray)
+ARRAY_TYPES = ['ndarray', 'h5py.Dataset']
+GROUP_TYPES = ['h5py.Group']
+ZARR_OBJS = []
+DICT_OBJS =  [dict, h5py.Group]
+ARRAY_OBJS = (h5py.Dataset]
 
-ARRAY_TYPES = ('h5py.Dataset', 'zarr.Array', 'ndarray')
-GROUP_TYPES = ('h5py.Group', 'zarr.Group')
+if zarr is not None:
+    FILE_OPENERS['zarr_filestore'] = zarr.open
+    ARRAY_TYPES.append('zarr.Array')
+    GROUP_TYPES.append('zarr.Group')
+    ZARR_OBJS = [zarr.Array, zarr.Group]
+    DICT_OBJS.append(zarr.Group)
+    ARRAY_OBJS.append(zarr.Array)
+
 EPICS_NDATTR = 'entry/instrument/NDAttributes'
 
 # reverse map of hdf5plugin filters
@@ -38,7 +54,8 @@ def is_zarr_sqlite(db: str|Path|sqlite3.Connection) -> bool:
     and the 'zarr_sqlitestore_metadata' table has keys
     'sqlitestore_version' and 'created_by'
     """
-
+    if SQLiteStore is None or zarr is None:
+        return False
     zarr_tables = ("zarr", "zarr_sqlitestore_metadata")
     metadata_keys = ("sqlitestore_version", "created_by")
 
@@ -69,6 +86,9 @@ def is_zarr_sqlite(db: str|Path|sqlite3.Connection) -> bool:
     return valid
 
 def zarr_sqlite_open(path, mode=None):
+    if SQLiteStore is None or zarr is None:
+        raise ValueError("Cannot open SQLiteStore with zarr sqlite installed")
+
     if isinstance(path, str):
         path = Path(path)
     # print("zarr_sqlite_open ", path, path.resolve().as_posix())
@@ -171,10 +191,11 @@ def dtype2str(dtype):
 
 def get_items(obj):
     """return whether object is dict-like for tree"""
-    if isinstance(obj, (dict, h5py.Group, zarr.Group)):
+    if isinstance(obj, DICT_OBJS):
         return {key: obj[key] for key in obj}
-    elif isinstance(obj, (h5py.Dataset, zarr.Array)):
+    elif isinstance(obj, ARRAY_OBJS):
         return obj
+
 
 def array2isotimes(arr, timespec='microseconds', is_epics=False):
     """convert ndarray of timestamps to list of isotime strings
@@ -199,11 +220,11 @@ def get_itemtype(obj):
         itemtype = 'dict'
     elif isinstance(obj, h5py.Group):
         itemtype = 'h5py.Group'
-    elif isinstance(obj, zarr.Group):
-        itemtype = 'zarr.Group'
     elif isinstance(obj, h5py.Dataset):
         itemtype = 'h5py.Dataset'
-    elif isinstance(obj, zarr.Array):
+    elif zarr is not None and isinstance(obj, zarr.Group):
+        itemtype = 'zarr.Group'
+    elif zarr is not None isinstance(obj, zarr.Array):
         itemtype = 'zarr.Array'
     else:
         itemtype = obj.__class__.__name__
@@ -268,7 +289,7 @@ def get_attributes(obj, itemname, itemtype):
             out['_attributes_'] = 'object attibutes'
             for key, val in obj.attrs.items():
                 out[key] = str(val)
-    elif isinstance(obj, (zarr.Group, zarr.Array)):
+    elif zarr is not None and isinstance(obj, ZARR_OBJS):
         if isinstance(obj, zarr.Group):
             out['storage'] = obj.store.__class__.__name__
             out['# members'] = str(obj.nmembers())
